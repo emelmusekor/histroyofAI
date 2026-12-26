@@ -35,12 +35,13 @@ function sim1() {
       <div id="dotArena" style="display:flex;gap:20px;justify-content:center;margin-bottom:16px"></div>
       <div id="dotResult" style="font-size:1rem;font-weight:700;min-height:32px;color:var(--c)"></div>
       <div class="sim-controls" style="justify-content:center;margin-top:12px">
-        <button class="sim-btn primary" onclick="(${newRound.toString()})()">새 문제</button>
+        <button class="sim-btn primary" onclick="newRound()">새 문제</button>
         <span class="sim-info" id="dotScore">정답: 0 / 0</span>
       </div>
     </div>`;
   newRound();
   window.dotNewRound = newRound;
+  bindSim(code => eval(code));
 }
 
 function sim2() {
@@ -56,7 +57,7 @@ function sim2() {
         <div id="boxList" style="display:flex;gap:8px;flex-wrap:wrap"></div>
       </div>
       <div class="sim-info" id="matchLog">매칭: 0 / 6</div>
-      <button class="sim-btn" onclick="location.reload()">초기화</button>
+      <button class="sim-btn" onclick="sim2()">초기화</button>
     </div>`;
   const itemDiv = document.getElementById('itemList');
   items.forEach((item, i) => {
@@ -112,6 +113,7 @@ function sim3() {
     document.getElementById('tallyCount').textContent = `총 ${count}개 (${groups > 0 ? groups + '묶음' : ''}${rem > 0 ? ' ' + rem + '개' : ''})`;
   };
   document.getElementById('tallBtn').onclick = () => { count++; updateTally(); };
+  bindSim(code => eval(code));
 }
 
 function sim4() {
@@ -148,8 +150,8 @@ function sim4() {
   _sc4.querySelector('#simCanvasHolder').appendChild(canvas);
   _sc4.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `
     <div class="sim-controls" style="margin-top:10px">
-      <button class="sim-btn primary" onclick="dots++;(${render.toString()})()">＋ 점 추가</button>
-      <button class="sim-btn" onclick="dots=0;(${render.toString()})()">초기화</button>
+      <button class="sim-btn primary" onclick="dots++;render()">＋ 점 추가</button>
+      <button class="sim-btn" onclick="dots=0;render()">초기화</button>
       <span class="sim-info" id="dotCount">0개 / 0묶음</span>
     </div>`);
   window.dots = 0;
@@ -161,6 +163,7 @@ function sim4() {
       document.getElementById('dotCount').textContent = `${dots}개 / ${Math.floor(dots / 5)}묶음 ${dots % 5}개`;
     }
   }, 100);
+  bindSim(code => eval(code));
 }
 
 function sim5() {
@@ -219,12 +222,13 @@ function sim6() {
       <p class="sim-info" style="margin-bottom:10px">각 자리수를 조절해보세요.</p>
       <div id="placeValue"></div>
       <div class="sim-controls" style="flex-direction:column;gap:8px">
-        <div><label>백: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="h=this.value;(${render.toString()})()"></label></div>
-        <div><label>십: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="t=this.value;(${render.toString()})()"></label></div>
-        <div><label>일: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="o=this.value;(${render.toString()})()"></label></div>
+        <div><label>백: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="h=+this.value;render()"></label></div>
+        <div><label>십: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="t=+this.value;render()"></label></div>
+        <div><label>일: <input type="range" min="0" max="9" value="0" style="width:200px;accent-color:var(--c)" oninput="o=+this.value;render()"></label></div>
       </div>
     </div>`;
   render();
+  bindSim(code => eval(code));
 }
 
 function sim7() {
@@ -234,19 +238,21 @@ function sim7() {
     const items = Array(count).fill('🔵').join('');
     document.getElementById('jarContent').innerHTML = `
       <div style="font-size:1.5rem;min-height:40px">${items || '<span style="color:var(--muted);font-size:1rem">비어있음 (0)</span>'}</div>`;
+    const cnt = document.getElementById('cnt');
+    if (cnt) cnt.textContent = count;
   };
   document.getElementById('simContainer').innerHTML = `
     <div style="text-align:center;padding:10px">
       <p class="sim-info" style="margin-bottom:10px">항아리에서 공을 꺼내면 어떻게 될까요?</p>
       <div style="border:2px solid var(--border);border-radius:12px;padding:20px;min-height:80px;margin-bottom:10px" id="jarContent"></div>
       <div class="sim-controls">
-        <button class="sim-btn" onclick="count=Math.max(0,count-1);(${render.toString()})()">⊖ 하나 빼기</button>
-        <button class="sim-btn" onclick="count++;(${render.toString()})()">⊕ 하나 더하기</button>
+        <button class="sim-btn" onclick="count=Math.max(0,count-1);render()">⊖ 하나 빼기</button>
+        <button class="sim-btn" onclick="count++;render()">⊕ 하나 더하기</button>
       </div>
       <div class="sim-info" style="margin-top:10px">현재 개수: <span id="cnt" style="color:var(--c);font-weight:700">${count}</span></div>
     </div>`;
   render();
-  setInterval(() => document.getElementById('cnt').textContent = count, 100);
+  bindSim(code => eval(code));
 }
 
 function sim8() {
@@ -349,10 +355,11 @@ function sim9() {
   sc.innerHTML = '<div id="simCanvasHolder"></div>';
   sc.querySelector('#simCanvasHolder').appendChild(canvas);
   sc.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div class="sim-controls" style="margin-top:8px">
-    <button class="sim-btn" onclick="location.reload()">지우기</button>
+    <button class="sim-btn" onclick="sim9()">지우기</button>
   </div>
   <div class="sim-info" id="coordInfo" style="margin-top:8px">캔버스를 클릭해 점을 찍으세요</div>`);
   draw();
+  bindSim(code => eval(code));
 }
 
 function sim10() {
@@ -379,16 +386,17 @@ function sim10() {
     <div style="padding:10px">
       <p class="sim-info" style="margin-bottom:10px">함수를 선택하고 입력값을 바꿔보세요.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-        ${funcs.map((f, i) => `<button class="sim-btn${i === fn ? ' primary' : ''}" onclick="fn=${i};(${render.toString()})();">${f.name}</button>`).join('')}
+        ${funcs.map((f, i) => `<button class="sim-btn${i === fn ? ' primary' : ''}" onclick="fn=${i};render();">${f.name}</button>`).join('')}
       </div>
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
         <label>x = </label>
-        <input type="range" min="-5" max="5" value="3" step="0.5" style="flex:1;accent-color:var(--c)" oninput="x=this.value;(${render.toString()})()">
+        <input type="range" min="-5" max="5" value="3" step="0.5" style="flex:1;accent-color:var(--c)" oninput="x=+this.value;render()">
         <span style="width:40px;font-weight:700;color:var(--c)">${x}</span>
       </div>
       <div id="fnDisplay"></div>
     </div>`;
   render();
+  bindSim(code => eval(code));
 }
 
 function sim11() {
@@ -459,12 +467,13 @@ function sim11() {
   sc.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `
     <div class="sim-controls" style="margin-top:8px">
       <span class="sim-label">x 위치:</span>
-      <input type="range" id="diffX" min="-30" max="30" value="10" style="flex:1;accent-color:var(--c)" oninput="xv=this.value / 10;draw(xv);document.getElementById('diffInfo').textContent='f('+xv.toFixed(1)+') = '+((0.1*xv*xv-0.5).toFixed(2))+',  기울기 f'(x) = '+(0.2*xv).toFixed(2)">
+      <input type="range" id="diffX" min="-30" max="30" value="10" style="flex:1;accent-color:var(--c)" oninput="xv=+this.value / 10;draw(xv);document.getElementById('diffInfo').textContent='f('+xv.toFixed(1)+') = '+((0.1*xv*xv-0.5).toFixed(2))+',  기울기 f′(x) = '+(0.2*xv).toFixed(2)">
       <span id="diffVal" style="font-family:monospace;font-size:0.8rem;color:var(--c)">x=1.0</span>
     </div>
     <div class="sim-info" id="diffInfo">기울기를 통해 극값 찾기</div>`);
   window.draw = draw;
   draw(1);
+  bindSim(code => eval(code));
 }
 
 function sim12() {
@@ -486,7 +495,7 @@ function sim12() {
     const dx = w / n;
     let area = 0;
     for (let i = 0; i < n; i++) {
-      const x = (i + 0.5) / n * Math.PI * 2;
+      const x = (i + 0.5) / n * Math.PI;
       const y = Math.sin(x);
       const rh = y * h / 2;
       const rx = ox + i * dx;
@@ -495,22 +504,23 @@ function sim12() {
       ctx.strokeStyle = simColor();
       ctx.lineWidth = 1;
       ctx.strokeRect(rx, 10 + h / 2 - rh, dx - 1, rh);
-      area += y * (Math.PI * 2 / n);
+      area += y * (Math.PI / n);
     }
     ctx.fillStyle = '#94a3b8';
     ctx.font = '11px monospace';
-    ctx.fillText(`근사 넓이: ${area.toFixed(2)} (정확: ${(2 * Math.PI).toFixed(2)})`, ox + 4, H - 8);
+    ctx.fillText(`근사 넓이: ${area.toFixed(2)} (정확: 2.00)`, ox + 4, H - 8);
   };
   sc.innerHTML = '<div id="simCanvasHolder"></div>';
   sc.querySelector('#simCanvasHolder').appendChild(canvas);
   sc.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `
     <div class="sim-controls" style="margin-top:8px">
       <span class="sim-label">직사각형 개수:</span>
-      <input type="range" id="rectSlider" min="4" max="100" value="10" style="flex:1;accent-color:var(--c)" oninput="rects=this.value;draw(rects);document.getElementById('rectNum').textContent=rects">
+      <input type="range" id="rectSlider" min="4" max="100" value="10" style="flex:1;accent-color:var(--c)" oninput="rects=+this.value;draw(rects);document.getElementById('rectNum').textContent=rects">
       <span id="rectNum" style="font-weight:700;color:var(--c)">10</span>
     </div>`);
   window.draw = draw;
   draw(10);
+  bindSim(code => eval(code));
 }
 
 function sim13() {
@@ -549,13 +559,14 @@ function sim13() {
       <div id="diceResult" style="font-size:1rem;font-weight:700;color:var(--c);margin-bottom:10px">던져보세요!</div>
       <canvas id="diceChart" width="400" height="160" style="max-width:100%;border-radius:10px;border:1px solid var(--border)"></canvas>
       <div class="sim-controls" style="justify-content:center;margin-top:10px">
-        <button class="sim-btn primary" onclick="(${rollDice.toString()})(1)">1번 던지기</button>
-        <button class="sim-btn" onclick="(${rollDice.toString()})(10)">10번</button>
-        <button class="sim-btn" onclick="(${rollDice.toString()})(100)">100번</button>
+        <button class="sim-btn primary" onclick="rollDice(1)">1번 던지기</button>
+        <button class="sim-btn" onclick="rollDice(10)">10번</button>
+        <button class="sim-btn" onclick="rollDice(100)">100번</button>
       </div>
     </div>`;
   drawChart();
   window.rollDice = rollDice;
+  bindSim(code => eval(code));
 }
 
 function sim14() {
@@ -590,11 +601,12 @@ function sim14() {
   document.getElementById('simContainer').innerHTML = `
     <div style="padding:10px">
       <p class="sim-info" style="margin-bottom:10px">숫자를 쉼표로 구분해 입력하세요.</p>
-      <input type="text" id="numsInput" value="1,3,5,7,9" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);margin-bottom:10px" oninput="const vs=this.value.split(',').map(x => parseFloat(x)).filter(x => !isNaN(x));if(vs.length > 0) nums = vs; (${calc.toString()})()">
+      <input type="text" id="numsInput" value="1,3,5,7,9" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);margin-bottom:10px" oninput="const vs=+this.value.split(',').map(x => parseFloat(x)).filter(x => !isNaN(x));if(vs.length > 0) nums = vs; calc()">
       <div id="statsResult"></div>
     </div>`;
   calc();
   window.nums = nums;
+  bindSim(code => eval(code));
 }
 
 function sim15() {
@@ -655,10 +667,10 @@ function sim15() {
   sc.querySelector('#simCanvasHolder').appendChild(canvas);
   sc.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `
     <div class="sim-controls" style="flex-direction:column;gap:8px;margin-top:10px">
-      <label style="display:flex;gap:8px">v1x: <input type="range" min="-3" max="3" step="0.5" value="${v1x}" style="flex:1;accent-color:#22c55e" oninput="v1x=this.value;(${draw.toString()})()"></label>
-      <label style="display:flex;gap:8px">v1y: <input type="range" min="-3" max="3" step="0.5" value="${v1y}" style="flex:1;accent-color:#22c55e" oninput="v1y=this.value;(${draw.toString()})()"></label>
-      <label style="display:flex;gap:8px">v2x: <input type="range" min="-3" max="3" step="0.5" value="${v2x}" style="flex:1;accent-color:#3b82f6" oninput="v2x=this.value;(${draw.toString()})()"></label>
-      <label style="display:flex;gap:8px">v2y: <input type="range" min="-3" max="3" step="0.5" value="${v2y}" style="flex:1;accent-color:#3b82f6" oninput="v2y=this.value;(${draw.toString()})()"></label>
+      <label style="display:flex;gap:8px">v1x: <input type="range" min="-3" max="3" step="0.5" value="${v1x}" style="flex:1;accent-color:#22c55e" oninput="v1x=+this.value;draw()"></label>
+      <label style="display:flex;gap:8px">v1y: <input type="range" min="-3" max="3" step="0.5" value="${v1y}" style="flex:1;accent-color:#22c55e" oninput="v1y=+this.value;draw()"></label>
+      <label style="display:flex;gap:8px">v2x: <input type="range" min="-3" max="3" step="0.5" value="${v2x}" style="flex:1;accent-color:#3b82f6" oninput="v2x=+this.value;draw()"></label>
+      <label style="display:flex;gap:8px">v2y: <input type="range" min="-3" max="3" step="0.5" value="${v2y}" style="flex:1;accent-color:#3b82f6" oninput="v2y=+this.value;draw()"></label>
     </div>`);
   window.v1x = v1x;
   window.v1y = v1y;
@@ -666,6 +678,7 @@ function sim15() {
   window.v2y = v2y;
   window.draw = draw;
   draw();
+  bindSim(code => eval(code));
 }
 
 function sim16() {
@@ -711,10 +724,11 @@ function sim17() {
   document.getElementById('simContainer').innerHTML = `
     <div style="padding:10px">
       <p class="sim-info" style="margin-bottom:10px">확률이 균등할수록 불확실성(엔트로피)이 높습니다.</p>
-      <input type="range" min="0" max="1" step="0.01" value="0.5" style="width:100%;margin-bottom:10px;accent-color:var(--c)" oninput="p1=this.value;(${calc.toString()})(p1)">
+      <input type="range" min="0" max="1" step="0.01" value="0.5" style="width:100%;margin-bottom:10px;accent-color:var(--c)" oninput="p1=+this.value;calc(p1)">
       <div id="entropyDisplay"></div>
     </div>`;
   calc(0.5);
+  bindSim(code => eval(code));
 }
 
 // Register all sim functions

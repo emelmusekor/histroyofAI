@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:title" content="AI 기술 계보 — 갈래별 보기">
+<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/category.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
 <title>카테고리 — AI 기술 계보</title>
 <style>
-  :root { --bg:#0a0a0f; --surface:#111118; --border:#1e1e2e; --text:#e2e8f0; --muted:#64748b; }
+  :root { --bg:#0a0a0f; --surface:#111118; --border:#1e1e2e; --text:#e2e8f0; --muted:#94a3b8; }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; min-height:100vh; }
   nav { display:flex; align-items:center; gap:16px; padding:16px 24px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:10; }
@@ -48,12 +54,12 @@
   <p id="catDesc"></p>
 </div>
 
-<div class="search-bar"><input type="text" id="search" placeholder="노드 이름 또는 키워드로 검색..."></div>
+<div class="search-bar"><input type="text" id="search" aria-label="노드 검색" placeholder="노드 이름 또는 키워드로 검색..."></div>
 <div class="nodes-grid" id="nodesGrid"></div>
 
 <footer>몇 번부터 AI일까? — 기술 계보</footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=1226"></script>
 <script>
 const CAT_COLORS = {
   'A':'#6366f1','B':'#8b5cf6','C':'#a855f7','D':'#ec4899',
@@ -61,7 +67,7 @@ const CAT_COLORS = {
   'I':'#3b82f6','J':'#a855f7','K':'#14b8a6','L':'#f59e0b','M':'#ef4444'
 };
 const CAT_EMOJI = {'A':'🔢','B':'⚙️','C':'💡','D':'💻','E':'🔍','F':'🌐','G':'🤖','H':'🧠','I':'📊','J':'🕸️','K':'💬','L':'🎨','M':'🎯'};
-const HAS_SIM = new Set([1,2,3,4,5,8,9,11,12,13,15,16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]);
+const HAS_SIM = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]);
 
 function getCatFromHash() {
   const hash = location.hash.replace('#', '').toUpperCase();
@@ -99,7 +105,7 @@ function loadCategory() {
       card.innerHTML = `
         ${hasSim
           ? '<div class="node-sim-badge">▶ 체험</div>'
-          : '<div class="node-sim-badge" style="background:#ffffff08;color:var(--muted);border-color:var(--border)">준비 중</div>'}
+          : ''}
         <div class="node-num">#${String(n['번호']).padStart(3,'0')}</div>
         <div class="node-name">${n['기술 노드']}</div>
         <div class="node-era">${n['대략적 시기']}</div>
@@ -112,14 +118,15 @@ function loadCategory() {
 
   renderNodes(catNodes);
 
-  document.getElementById('search').addEventListener('input', e => {
+  document.getElementById('search').value = '';
+  document.getElementById('search').oninput = e => {
     const q = e.target.value.toLowerCase();
     renderNodes(catNodes.filter(n =>
       n['기술 노드'].toLowerCase().includes(q) ||
       (n['키워드']||'').toLowerCase().includes(q) ||
       (n['대표 알고리즘·처리 방식']||'').toLowerCase().includes(q)
     ));
-  });
+  };
 }
 
 // 해시 변경 감지

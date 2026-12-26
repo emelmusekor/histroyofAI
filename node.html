@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:title" content="AI 기술 계보 — 노드">
+<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/node.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
 <title>노드 — AI 기술 계보</title>
 <style>
-:root{--bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;--text:#e2e8f0;--muted:#64748b;--c:#6366f1}
+:root{--bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;--text:#e2e8f0;--muted:#94a3b8;--c:#6366f1}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
@@ -67,7 +73,7 @@ nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px
   <div class="info-panel" id="infoPanel"></div>
   <div class="sim-panel">
     <div class="sim-header">
-      <span class="sim-title">🔬 인터랙티브 체험</span>
+      <span class="sim-title">🔬 살펴보기</span>
       <span class="sim-tag" id="simTag">시뮬레이션</span>
     </div>
     <div class="sim-body">
@@ -76,8 +82,8 @@ nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px
   </div>
 </div>
 
-<script src="data.js"></script>
-<script src="simulations/loader.js"></script>
+<script src="data.js?v=1226"></script>
+<script src="simulations/loader.js?v=1226"></script>
 <script>
 const CAT_COLORS = {'A':'#6366f1','B':'#8b5cf6','C':'#a855f7','D':'#ec4899','E':'#f97316','F':'#eab308','G':'#22c55e','H':'#06b6d4','I':'#3b82f6','J':'#a855f7','K':'#14b8a6','L':'#f59e0b','M':'#ef4444'};
 
@@ -158,18 +164,19 @@ function loadNode() {
   `;
 
   // 화이트리스트에 있고 실제 함수가 있을 때만 인터랙티브 시뮬레이션 실행.
-  // 그 외에는 솔직하게 '준비 중'으로 표시한다.
+  // 그 외에는 개념 흐름을 보여 준다.
   const runSim = () => {
+    if (window.simObserver) window.simObserver.disconnect();
     const whitelisted = window.SIM_WHITELIST && window.SIM_WHITELIST.has(actualNodeId);
     if (whitelisted && window.SIM_MAP && typeof window.SIM_MAP[actualNodeId] === 'function') {
       try {
         window.SIM_MAP[actualNodeId]();
       } catch (err) {
         console.error('Simulation error for node', actualNodeId, err);
-        comingSoonState(node);
+        conceptState(node);
       }
     } else {
-      comingSoonState(node);
+      conceptState(node);
     }
   };
 
@@ -184,9 +191,9 @@ function loadNode() {
   waitForSims();
 }
 
-// 인터랙티브 시뮬레이션이 아직 없는 노드를 위한 솔직한 안내 + 개념 흐름도
-function comingSoonState(node) {
-  document.getElementById('simTag').textContent = '준비 중';
+// 시뮬레이션이 없는 노드는 개념 흐름도를 보여 준다.
+function conceptState(node) {
+  document.getElementById('simTag').textContent = '개념 흐름';
   const boxes = [
     node['표상·데이터'],
     node['대표 알고리즘·처리 방식'],
@@ -199,9 +206,6 @@ function comingSoonState(node) {
   ).join('');
   document.getElementById('simContainer').innerHTML =
     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:400px;text-align:center;padding:20px">' +
-      '<div style="font-size:2.5rem;opacity:0.5">🛠️</div>' +
-      '<div style="font-size:1.05rem;font-weight:700;color:var(--text)">인터랙티브 시뮬레이션 준비 중</div>' +
-      '<div style="font-size:0.85rem;color:var(--muted);max-width:340px;line-height:1.6">이 노드는 아직 체험형 시뮬레이션이 없습니다. 아래는 이 기술의 개념 흐름입니다.</div>' +
       '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px">' + flow + '</div>' +
     '</div>';
 }

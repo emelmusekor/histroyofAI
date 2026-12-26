@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:title" content="History of Artificial Intelligence">
+<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
 <title>History of Artificial Intelligence</title>
 <style>
 :root {
-  --bg: #0a0a0f; --surface: #111118; --border: #1e1e2e; --text: #e2e8f0; --muted: #64748b;
+  --bg: #0a0a0f; --surface: #111118; --border: #1e1e2e; --text: #e2e8f0; --muted: #94a3b8;
   --A: #6366f1; --B: #8b5cf6; --C: #a855f7; --D: #ec4899; --E: #f97316; --F: #eab308;
   --G: #22c55e; --H: #06b6d4; --I: #3b82f6; --J: #a855f7; --K: #14b8a6; --L: #f59e0b; --M: #ef4444;
 }
@@ -57,31 +63,31 @@ footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size:
 <div class="hero">
   <div class="hero-content">
     <h1>History of Artificial Intelligence</h1>
-    <div class="subtitle">Actually Machine Intelligence</div>
-    <p>Experience 226 technology nodes spanning 5,000+ years — from prehistoric number sense to modern foundation models. An interactive journey through the evolution of machine intelligence.</p>
+    <div class="subtitle">인공지능, 더 정확히는 기계 지능의 역사</div>
+    <p>선사 시대의 수량 감각에서 오늘날의 기초모델까지, 5,000년이 넘는 기술 226가지를 따라가며 직접 만져 봅니다.</p>
 
     <div class="stats">
       <div class="stat">
         <span class="stat-num">226</span>
-        <div class="stat-label">Technology Nodes</div>
+        <div class="stat-label">기술</div>
       </div>
       <div class="stat">
         <span class="stat-num">13</span>
-        <div class="stat-label">Categories</div>
+        <div class="stat-label">갈래</div>
       </div>
       <div class="stat">
         <span class="stat-num">5000+</span>
-        <div class="stat-label">Years of History</div>
+        <div class="stat-label">년의 역사</div>
       </div>
     </div>
 
-    <a href="#explore" class="btn">Start Exploring →</a>
+    <a href="#explore" class="btn">살펴보기 →</a>
   </div>
 </div>
 
 <div class="timeline">
   <div class="timeline-container">
-    <div class="timeline-title">The 13 Chapters of Machine Intelligence</div>
+    <div class="timeline-title">기계 지능의 열세 갈래</div>
     <div class="timeline-bars">
       <div class="timeline-bar" style="--c1:#6366f1;--c2:#8b5cf6" onclick="location.href='category.html#A'" title="Numbers & Representation"></div>
       <div class="timeline-bar" style="--c1:#8b5cf6;--c2:#a855f7" onclick="location.href='category.html#B'" title="Mechanical & Analog"></div>
@@ -101,16 +107,16 @@ footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size:
 </div>
 
 <div id="explore" class="section">
-  <h2 class="section-title">Explore by Category</h2>
+  <h2 class="section-title">갈래별로 보기</h2>
   <div class="cat-grid" id="catGrid"></div>
 </div>
 
 <footer>
-  <p><strong>History of Artificial Intelligence</strong> — An interactive visualization of 5000+ years of machine intelligence</p>
-  <p style="margin-top: 12px; font-size: 0.85rem;">226 nodes across 13 categories • Interactive simulations • Deep technical details</p>
+  <p><strong>History of Artificial Intelligence</strong> — 5,000년이 넘는 기계 지능의 역사</p>
+  <p style="margin-top: 12px; font-size: 0.85rem;">13개 갈래, 226가지 기술</p>
 </footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=1226"></script>
 <script>
 const COLORS = {
   'A':'#6366f1','B':'#8b5cf6','C':'#a855f7','D':'#ec4899','E':'#f97316','F':'#eab308',
@@ -131,7 +137,7 @@ CATEGORIES.forEach(cat => {
     <div class="cat-letter">${EMOJI[letter]}</div>
     <div class="cat-name">${cat['대분류'].split('. ')[1] || cat['대분류']}</div>
     <div class="cat-desc">${cat['핵심 성격']}</div>
-    <div class="cat-count">${count} nodes</div>
+    <div class="cat-count">${count}가지</div>
   `;
   grid.appendChild(card);
 });

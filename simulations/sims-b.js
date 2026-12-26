@@ -89,16 +89,40 @@ function sim19() {
   window.rod = rod;
   window.render = render;
   render();
+  bindSim(code => eval(code));
 }
 
 function sim20() {
   document.getElementById('simTag').textContent = '로그표';
   document.getElementById('simContainer').innerHTML = `<div style="padding:10px"><p class="sim-info" style="margin-bottom:10px">log(a) + log(b) = log(a×b) 원리</p><div style="display:flex;gap:8px;margin-bottom:10px"><label>a: <input type="number" id="logA" value="10" min="1" style="width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text)"></label><label>b: <input type="number" id="logB" value="100" min="1" style="width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text)"></label><button class="sim-btn primary" onclick="const a=+document.getElementById('logA').value;const b=+document.getElementById('logB').value;const logA=Math.log10(a);const logB=Math.log10(b);document.getElementById('logRes').innerHTML='log '+a+' = '+logA.toFixed(3)+'<br>log '+b+' = '+logB.toFixed(3)+'<br><span style=color:var(--c)>합: '+((logA+logB).toFixed(3))+' = log '+(a*b)+'</span>'">계산</button></div><div id="logRes" style="border:1px solid var(--border);border-radius:10px;padding:12px;font-family:monospace;text-align:center;min-height:60px"></div></div>`;
+  bindSim(code => eval(code));
 }
 
 function sim21() {
   document.getElementById('simTag').textContent = '슬라이드 룰';
-  document.getElementById('simContainer').innerHTML = `<div style="padding:10px"><p class="sim-info" style="margin-bottom:10px">두 눈금을 정렬하면 곱셈이 됩니다.</p><svg width="100%" height="120" viewBox="0 0 400 120" style="border:1px solid var(--border);border-radius:10px"><rect x="10" y="20" width="380" height="30" fill="none" stroke="var(--border)" stroke-width="1"/><text x="15" y="42" font-size="10" fill="var(--muted)">1</text><text x="60" y="42" font-size="10" fill="var(--muted)">2</text><text x="110" y="42" font-size="10" fill="var(--muted)">3</text><text x="160" y="42" font-size="10" fill="var(--muted)">4</text><text x="210" y="42" font-size="10" fill="var(--muted)">5</text><text x="260" y="42" font-size="10" fill="var(--muted)">6</text><text x="310" y="42" font-size="10" fill="var(--muted)">7</text><text x="360" y="42" font-size="10" fill="var(--muted)">8</text><rect x="60" y="60" width="200" height="30" fill="none" stroke="var(--c)" stroke-width="2"/><text x="65" y="82" font-size="10" fill="var(--c)">1</text><text x="110" y="82" font-size="10" fill="var(--c)">2</text><text x="155" y="82" font-size="10" fill="var(--c)">3</text><text x="200" y="82" font-size="10" fill="var(--c)">4</text><text x="245" y="82" font-size="10" fill="var(--c)">5</text><line x1="110" y1="55" x2="110" y2="95" stroke="var(--c)" stroke-width="2" stroke-dasharray="4"/><text x="110" y="110" font-size="12" fill="var(--c)" text-anchor="middle" font-weight="bold">2×3=6</text></svg><p class="sim-info" style="margin-top:10px">위 눈금의 2와 아래 눈금의 1을 맞추면, 위의 3은 아래의 6을 가리킵니다.</p></div>`;
+  document.getElementById('simContainer').innerHTML = `<div style="padding:10px">
+    <p class="sim-info" style="margin-bottom:10px">눈금 간격이 로그로 되어 있어, 길이를 더하면 곱셈이 됩니다.</p>
+    <svg id="ruleSvg" width="100%" viewBox="0 0 400 110" style="border:1px solid var(--border);border-radius:10px"></svg>
+    <div class="sim-controls"><label class="sim-info">첫째 수 <input type="range" id="ruleA" min="1" max="5" value="2" style="accent-color:var(--c)"></label>
+    <label class="sim-info">둘째 수 <input type="range" id="ruleB" min="1" max="5" value="3" style="accent-color:var(--c)"></label></div>
+    <p class="sim-info" id="ruleText" style="margin-top:10px"></p></div>`;
+  const a = document.getElementById('ruleA');
+  const b = document.getElementById('ruleB');
+  const pos = (v) => 15 + 185 * Math.log10(v);
+  const draw = () => {
+    const x = +a.value, y = +b.value, shift = pos(x) - 15, cur = pos(x * y);
+    let svg = '';
+    for (let v = 1; v <= 10; v++) {
+      svg += `<line x1="${pos(v)}" y1="42" x2="${pos(v)}" y2="50" stroke="#64748b"/><text x="${pos(v)}" y="38" font-size="10" fill="#94a3b8" text-anchor="middle">${v}</text>`;
+      svg += `<line x1="${pos(v) + shift}" y1="50" x2="${pos(v) + shift}" y2="58" stroke="${simColor()}"/><text x="${pos(v) + shift}" y="70" font-size="10" fill="${simColor()}" text-anchor="middle">${v}</text>`;
+    }
+    svg += `<line x1="15" y1="50" x2="385" y2="50" stroke="#64748b"/><line x1="${cur}" y1="24" x2="${cur}" y2="82" stroke="${simColor()}" stroke-width="2" stroke-dasharray="4"/>`;
+    svg += `<text x="${cur}" y="98" font-size="12" font-weight="bold" fill="${simColor()}" text-anchor="middle">${x}×${y}=${x * y}</text>`;
+    document.getElementById('ruleSvg').innerHTML = svg;
+    document.getElementById('ruleText').textContent = `아래 눈금의 1을 위 눈금의 ${x}에 맞추면, 아래 눈금의 ${y}는 위 눈금의 ${x * y}에 놓입니다.`;
+  };
+  a.oninput = b.oninput = draw;
+  draw();
 }
 
 function sim22() {
@@ -112,11 +136,13 @@ function sim22() {
   window.a = a;
   window.b = b;
   window.add = add;
+  bindSim(code => eval(code));
 }
 
 function sim23() {
   document.getElementById('simTag').textContent = '라이프니츠 계산기';
   document.getElementById('simContainer').innerHTML = `<div style="padding:10px;text-align:center"><p class="sim-info" style="margin-bottom:10px">반복 덧셈으로 곱셈을 계산합니다.</p><div style="display:flex;gap:8px;margin-bottom:10px"><label>×: <input type="number" id="leibA" value="3" min="1" max="12" style="width:50px"></label><label>수: <input type="number" id="leibB" value="5" min="1" max="99" style="width:50px"></label><button class="sim-btn primary" onclick="const a=+document.getElementById('leibA').value;const b=+document.getElementById('leibB').value;let s='';for(let i=0;i<a;i++)s+=(i>0?'+':'')+b;document.getElementById('leibRes').innerHTML='<div style=font-family:monospace>'+s+'</div><div style=border-top:1px solid var(--border);padding-top:4px;margin-top:4px;font-size:1.1rem;font-weight:700;color:var(--c)>='+(a*b)+'</div>'">계산</button></div><div id="leibRes" style="border:1px solid var(--border);border-radius:10px;padding:12px;min-height:60px;font-size:0.9rem"></div></div>`;
+  bindSim(code => eval(code));
 }
 
 function sim24() {
@@ -169,11 +195,13 @@ function sim25() {
   window.y2 = y2;
   window.calc = calc;
   calc();
+  bindSim(code => eval(code));
 }
 
 function sim26() {
   document.getElementById('simTag').textContent = '해석기관 구상';
   document.getElementById('simContainer').innerHTML = `<div style="padding:10px;text-align:center"><p class="sim-info" style="margin-bottom:10px">프로그램 카드로 계산을 자동화</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:300px;margin:0 auto"><div style="border:1px solid var(--border);border-radius:10px;padding:10px"><div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px">입력 x</div><input type="number" id="anaInput" value="5" style="width:80px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text)"></div><div style="border:1px solid var(--border);border-radius:10px;padding:10px"><div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px">프로그램</div><select id="anaProg" style="width:80px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text)"><option>x²</option><option>2x+1</option><option>x/2</option></select></div></div><button class="sim-btn primary" style="margin-top:10px" onclick="const x=+document.getElementById('anaInput').value;const p=document.getElementById('anaProg').value;let r;if(p==='x²')r=x*x;else if(p==='2x+1')r=2*x+1;else r=x/2;document.getElementById('anaOutput').textContent='결과: '+r.toFixed(2)">실행</button><div id="anaOutput" style="margin-top:10px;font-size:1.2rem;font-weight:700;color:var(--c)"></div></div>`;
+  bindSim(code => eval(code));
 }
 
 function sim27() {
@@ -257,10 +285,11 @@ function sim28() {
   };
   document.getElementById('simContainer').innerHTML = '<div id="simCanvasHolder"></div>';
   document.querySelector('#simCanvasHolder').appendChild(canvas);
-  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div class="sim-controls" style="margin-top:8px"><button class="sim-btn" onclick="points=[];draw()">초기화</button></div><p class="sim-info" style="margin-top:8px;text-align:center">곡선을 그려 적분 영역을 시각화합니다</p>`);
+  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div class="sim-controls" style="margin-top:8px"><button class="sim-btn" onclick="points=[];draw()">초기화</button></div><p class="sim-info" style="margin-top:8px;text-align:center">화면을 왼쪽에서 오른쪽으로 차례로 눌러 곡선을 그리면 아래 넓이가 칠해집니다</p>`);
   window.points = points;
   window.draw = draw;
   draw();
+  bindSim(code => eval(code));
 }
 
 function sim29() {
@@ -284,7 +313,7 @@ function sim29() {
     ctx.strokeStyle = simColor();
     ctx.lineWidth = 2;
     ctx.beginPath();
-    let y = 50;
+    let y = 1.5;
     for (let x = 0; x < canvas.width; x++) {
       ctx.lineTo(x, centerY - y * 10);
       y *= (1 + kval * 0.01);
@@ -293,10 +322,11 @@ function sim29() {
   };
   document.getElementById('simContainer').innerHTML = '<div id="simCanvasHolder"></div>';
   document.querySelector('#simCanvasHolder').appendChild(canvas);
-  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div style="padding:10px"><label style="display:flex;gap:8px;align-items:center">성장률 k: <input type="range" min="-1" max="1" step="0.1" value="0.5" style="flex:1;accent-color:var(--c)" oninput="k=this.value;draw(k)"><span id="kVal" style="font-family:monospace;font-weight:700;color:var(--c)">0.5</span></label></div>`);
+  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div style="padding:10px"><label style="display:flex;gap:8px;align-items:center">성장률 k: <input type="range" min="-1" max="1" step="0.1" value="0.5" style="flex:1;accent-color:var(--c)" oninput="k=+this.value;draw(k);document.getElementById('kVal').textContent=k"><span id="kVal" style="font-family:monospace;font-weight:700;color:var(--c)">0.5</span></label></div>`);
   window.k = k;
   window.draw = draw;
   draw(k);
+  bindSim(code => eval(code));
 }
 
 function sim30() {
@@ -306,11 +336,12 @@ function sim30() {
     const vout = -(v1 + v2);
     document.getElementById('opampResult').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="border:1px solid var(--border);border-radius:8px;padding:10px"><div style="font-size:0.8rem;color:var(--muted)">V₁</div><div style="font-size:1.5rem;font-weight:700;color:var(--c)">${v1.toFixed(1)}V</div></div><div style="border:1px solid var(--border);border-radius:8px;padding:10px"><div style="font-size:0.8rem;color:var(--muted)">V₂</div><div style="font-size:1.5rem;font-weight:700;color:var(--c)">${v2.toFixed(1)}V</div></div><div style="border:1px solid var(--border);border-radius:8px;padding:10px;grid-column:1/-1"><div style="font-size:0.8rem;color:var(--muted)">V_out = -(V₁+V₂)</div><div style="font-size:1.5rem;font-weight:700;color:#f97316">${vout.toFixed(1)}V</div></div></div>`;
   };
-  document.getElementById('simContainer').innerHTML = `<div style="padding:10px"><p class="sim-info" style="margin-bottom:10px">op-amp 합산기: 두 입력의 합에 -1을 곱함</p><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"><label>V₁: <input type="range" min="-5" max="5" step="0.5" value="0" style="width:100%;accent-color:var(--c)" oninput="v1=this.value;calc()"></label><label>V₂: <input type="range" min="-5" max="5" step="0.5" value="0" style="width:100%;accent-color:var(--c)" oninput="v2=this.value;calc()"></label></div><div id="opampResult"></div></div>`;
+  document.getElementById('simContainer').innerHTML = `<div style="padding:10px"><p class="sim-info" style="margin-bottom:10px">op-amp 합산기: 두 입력의 합에 -1을 곱함</p><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"><label>V₁: <input type="range" min="-5" max="5" step="0.5" value="0" style="width:100%;accent-color:var(--c)" oninput="v1=+this.value;calc()"></label><label>V₂: <input type="range" min="-5" max="5" step="0.5" value="0" style="width:100%;accent-color:var(--c)" oninput="v2=+this.value;calc()"></label></div><div id="opampResult"></div></div>`;
   window.v1 = v1;
   window.v2 = v2;
   window.calc = calc;
   calc();
+  bindSim(code => eval(code));
 }
 
 function sim31() {
@@ -321,7 +352,7 @@ function sim31() {
     const or = s1 || s2;
     const nand = !(s3 && s4);
     const nor = !(s3 || s4);
-    document.getElementById('relayOutput').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="padding:10px;border-radius:8px;background:${and ? '#22c55e40' : '#ffffff08'};border:1px solid ${and ? '#22c55e' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">AND (S1∧S2)</div><div style="font-size:1.3rem;font-weight:700;color:${and ? '#22c55e' : 'var(--muted)'}">${and ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${or ? '#22c55e40' : '#ffffff08'};border:1px solid ${or ? '#22c55e' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">OR (S1∨S2)</div><div style="font-size:1.3rem;font-weight:700;color:${or ? '#22c55e' : 'var(--muted)'}">${or ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${nand ? '#3b82f640' : '#ffffff08'};border:1px solid ${nand ? '#3b82f6' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">NAND (S3∧S4)ⁿ</div><div style="font-size:1.3rem;font-weight:700;color:${nand ? '#3b82f6' : 'var(--muted)'}">${nand ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${nor ? '#3b82f640' : '#ffffff08'};border:1px solid ${nor ? '#3b82f6' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">NOR (S3∨S4)ⁿ</div><div style="font-size:1.3rem;font-weight:700;color:${nor ? '#3b82f6' : 'var(--muted)'}">${nor ? '1' : '0'}</div></div></div>`;
+    document.getElementById('relayOutput').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="padding:10px;border-radius:8px;background:${and ? '#22c55e40' : '#ffffff08'};border:1px solid ${and ? '#22c55e' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">AND (S1∧S2)</div><div style="font-size:1.3rem;font-weight:700;color:${and ? '#22c55e' : 'var(--muted)'}">${and ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${or ? '#22c55e40' : '#ffffff08'};border:1px solid ${or ? '#22c55e' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">OR (S1∨S2)</div><div style="font-size:1.3rem;font-weight:700;color:${or ? '#22c55e' : 'var(--muted)'}">${or ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${nand ? '#3b82f640' : '#ffffff08'};border:1px solid ${nand ? '#3b82f6' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">NAND (S3, S4)</div><div style="font-size:1.3rem;font-weight:700;color:${nand ? '#3b82f6' : 'var(--muted)'}">${nand ? '1' : '0'}</div></div><div style="padding:10px;border-radius:8px;background:${nor ? '#3b82f640' : '#ffffff08'};border:1px solid ${nor ? '#3b82f6' : 'var(--border)'}"><div style="font-size:0.75rem;color:var(--muted)">NOR (S3, S4)</div><div style="font-size:1.3rem;font-weight:700;color:${nor ? '#3b82f6' : 'var(--muted)'}">${nor ? '1' : '0'}</div></div></div>`;
   };
   document.getElementById('simContainer').innerHTML = `<div style="padding:10px"><p class="sim-info" style="margin-bottom:10px">4개의 릴레이 스위치로 논리 연산</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><label style="padding:8px;border:1px solid var(--border);border-radius:8px;cursor:pointer"><input type="checkbox" onchange="s1=this.checked;update()"> S1</label><label style="padding:8px;border:1px solid var(--border);border-radius:8px;cursor:pointer"><input type="checkbox" onchange="s2=this.checked;update()"> S2</label><label style="padding:8px;border:1px solid var(--border);border-radius:8px;cursor:pointer"><input type="checkbox" onchange="s3=this.checked;update()"> S3</label><label style="padding:8px;border:1px solid var(--border);border-radius:8px;cursor:pointer"><input type="checkbox" onchange="s4=this.checked;update()"> S4</label></div><div id="relayOutput"></div></div>`;
   window.s1 = s1;
@@ -330,6 +361,7 @@ function sim31() {
   window.s4 = s4;
   window.update = update;
   update();
+  bindSim(code => eval(code));
 }
 
 function sim32() {
@@ -370,10 +402,11 @@ function sim32() {
   };
   document.getElementById('simContainer').innerHTML = '<div id="simCanvasHolder"></div>';
   document.querySelector('#simCanvasHolder').appendChild(canvas);
-  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div style="padding:10px"><label style="display:flex;gap:8px;align-items:center">샘플링 간격: <input type="range" min="2" max="50" step="2" value="5" style="flex:1;accent-color:var(--c)" oninput="sampleRate=this.value;draw(sampleRate)"><span id="srVal" style="font-family:monospace">5</span></label><p class="sim-info" style="margin-top:8px">파란 선: 아날로그 신호 | 주황 선: 디지털 샘플</p></div>`);
+  document.querySelector('#simCanvasHolder').insertAdjacentHTML('afterend', `<div style="padding:10px"><label style="display:flex;gap:8px;align-items:center">샘플링 간격: <input type="range" min="2" max="50" step="2" value="5" style="flex:1;accent-color:var(--c)" oninput="sampleRate=+this.value;draw(sampleRate);document.getElementById('srVal').textContent=sampleRate"><span id="srVal" style="font-family:monospace">5</span></label><p class="sim-info" style="margin-top:8px">얇은 선: 아날로그 신호 | 주황 선: 디지털 샘플</p></div>`);
   window.sampleRate = sampleRate;
   window.draw = draw;
   draw(sampleRate);
+  bindSim(code => eval(code));
 }
 
 // Register all sim functions
