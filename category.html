@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
 <meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/category.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
-<title>카테고리 — AI 기술 계보</title>
+<title>갈래 — AI 기술 계보</title>
 <style>
   :root { --bg:#0a0a0f; --surface:#111118; --border:#1e1e2e; --text:#e2e8f0; --muted:#94a3b8; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -39,13 +39,15 @@
   .node-sim-badge { position:absolute; top:12px; right:12px; font-size:10px; padding:2px 7px; border-radius:999px; background:var(--c)20; color:var(--c); border:1px solid var(--c)40; }
   .empty { text-align:center; padding:80px 24px; color:var(--muted); }
   footer { text-align:center; padding:32px; color:var(--muted); font-size:0.8rem; border-top:1px solid var(--border); }
+  @media print{:root{--bg:#fff;--surface:#fff;--border:#bbb;--text:#000;--muted:#333}nav,.search-bar{display:none!important}*{box-shadow:none!important}}
+  .node-card{break-inside:avoid}
 </style>
 </head>
 <body>
 <nav>
   <a class="nav-back" href="index.html">← 홈</a>
   <span style="color:var(--border)">|</span>
-  <span class="nav-title" id="navTitle">카테고리</span>
+  <span class="nav-title" id="navTitle">갈래</span>
 </nav>
 
 <div class="cat-header">
@@ -54,7 +56,7 @@
   <p id="catDesc"></p>
 </div>
 
-<div class="search-bar"><input type="text" id="search" aria-label="노드 검색" placeholder="노드 이름 또는 키워드로 검색..."></div>
+<div class="search-bar"><input type="text" id="search" aria-label="기술 찾기" placeholder="이름이나 낱말로 찾기"></div>
 <div class="nodes-grid" id="nodesGrid"></div>
 
 <footer>몇 번부터 AI일까? — 기술 계보</footer>
@@ -86,7 +88,7 @@ function loadCategory() {
 
   const badge = document.getElementById('catBadge');
   badge.style.cssText = `background:${color}15;color:${color};border:1px solid ${color}30`;
-  badge.innerHTML = `${CAT_EMOJI[catLetter]} &nbsp; ${catLetter} 카테고리 &nbsp;·&nbsp; ${catNodes.length}개 노드`;
+  badge.innerHTML = `${CAT_EMOJI[catLetter]} &nbsp; ${catLetter} 갈래 &nbsp;·&nbsp; ${catNodes.length}가지`;
 
   document.getElementById('catTitle').textContent = catName.replace(/^[A-M]\. /,'');
   document.getElementById('catDesc').textContent = catInfo['핵심 성격'] || '';

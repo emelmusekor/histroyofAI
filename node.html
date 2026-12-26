@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
-<meta property="og:title" content="AI 기술 계보 — 노드">
+<meta property="og:title" content="AI 기술 계보 — 기술">
 <meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
 <meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
 <meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/node.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
-<title>노드 — AI 기술 계보</title>
+<title>기술 — AI 기술 계보</title>
 <style>
 :root{--bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;--text:#e2e8f0;--muted:#94a3b8;--c:#6366f1}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -32,7 +32,7 @@ nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px
 .info-row{margin-bottom:16px}
 .info-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
 .info-val{font-size:0.9rem;line-height:1.6;color:var(--text)}
-.info-val.mono{font-family:monospace;background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);font-size:0.82rem}
+.info-val.mono{background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);font-size:0.82rem}
 .kw-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .kw{padding:3px 8px;border-radius:5px;font-size:0.72rem;background:var(--c)15;color:var(--c);border:1px solid var(--c)25}
 .ai-connection{margin-top:20px;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--c)08,transparent);border:1px solid var(--c)20}
@@ -56,16 +56,17 @@ nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px
 .sim-btn.primary{background:var(--c);color:white;border-color:var(--c)}
 .sim-btn.primary:hover{filter:brightness(1.15)}
 .sim-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+@media print{:root{--bg:#fff;--surface:#fff;--border:#bbb;--text:#000;--muted:#333}nav,.node-nav{display:none!important}}
 </style>
 </head>
 <body>
 <nav>
-  <a class="nav-back" href="category.html" id="navCategoryLink">← 카테고리</a>
+  <a class="nav-back" href="category.html" id="navCategoryLink">← 갈래</a>
   <span style="color:var(--border)">|</span>
   <span class="nav-num" id="navNum">#001</span>
-  <span class="nav-name" id="navName">노드</span>
+  <span class="nav-name" id="navName">기술</span>
   <div class="nav-r">
-    <a class="nav-btn" id="navCatLink" href="#">카테고리</a>
+    <a class="nav-btn" id="navCatLink" href="#">갈래</a>
   </div>
 </nav>
 
@@ -124,7 +125,7 @@ function loadNode() {
       ${node['대분류']}
     </div>
     <div class="node-title">${node['기술 노드']}</div>
-    <div class="node-era">⏱ ${node['대략적 시기']} · 노드 #${actualNodeId}</div>
+    <div class="node-era">⏱ ${node['대략적 시기']} · #${actualNodeId}</div>
 
     <div class="info-row">
       <div class="info-label">하드웨어 / 매체</div>

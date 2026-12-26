@@ -17,27 +17,37 @@
   --G: #22c55e; --H: #06b6d4; --I: #3b82f6; --J: #a855f7; --K: #14b8a6; --L: #f59e0b; --M: #ef4444;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, 'Malgun Gothic', sans-serif; }
 
-.hero {
-  position: relative; overflow: hidden; padding: 120px 24px 100px;
-  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(168,85,247,0.1) 100%);
-  border-bottom: 1px solid var(--border);
+.hero { padding: 72px 24px 64px; background: #100f0d; border-bottom: 1px solid #2c281f; }
+.hero-content { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,520px); gap: 56px; align-items: center; }
+.hero h1, .hero .subtitle, .stat-num { font-family: 'Noto Serif KR', Georgia, 'Batang', serif; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.12; margin-bottom: 18px; color: #f1e7cc; }
+.hero .subtitle { font-size: 1.2rem; color: #e0bd77; margin-bottom: 18px; }
+.hero p { font-size: 1.05rem; color: #b9b2a2; margin-bottom: 32px; line-height: 1.8; }
+.hero, .hero * { word-break: keep-all; }
+.stats { display: flex; gap: 36px; margin-bottom: 36px; }
+.stat-num { font-size: 2.3rem; font-weight: 700; color: #f1e7cc; display: block; }
+.stat-label { font-size: 0.95rem; color: #b9b2a2; }
+.btn { display: inline-block; padding: 14px 36px; border-radius: 4px; background: #e8dcb8; color: #241e12; text-decoration: none; font-weight: 700; }
+.btn:hover { background: #f5ebcb; }
+/* 천공카드: 한 줄이 한 갈래, 구멍 하나가 기술 하나 */
+.punch { background: #e8dcb8; color: #241e12; padding: 20px 18px 14px; border-radius: 8px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px); }
+.punch h2 { font-size: 0.95rem; font-weight: 700; margin: 0 0 10px 30px; }
+.punch a { display: grid; grid-template-columns: 18px minmax(0,1fr) 178px; gap: 8px; align-items: center; min-height: 34px; padding: 3px 4px; color: inherit; text-decoration: none; border-top: 1px solid #cdbd90; font-size: 0.82rem; line-height: 1.3; }
+.punch a:hover, .punch a:focus-visible { background: #f6edd0; }
+.punch b { font-family: Consolas, monospace; }
+.punch i { display: block; height: 13px; background: repeating-linear-gradient(90deg, #15130f 0 5px, transparent 5px 9px); }
+@media (max-width: 900px) { .hero-content { grid-template-columns: minmax(0,1fr); gap: 40px; max-width: 620px; } }
+@media (max-width: 480px) {
+  .hero { padding: 44px 16px 40px; }
+  .stats { gap: 24px; } .stat-num { font-size: 1.9rem; }
+  .punch a { grid-template-columns: 18px minmax(0,1fr); row-gap: 3px; min-height: 44px; }
+  .punch i { grid-column: 2; height: 10px; }
 }
-.hero-content { max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(2.8rem, 8vw, 4.2rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px;
-  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.hero .subtitle { font-size: 1.2rem; color: #a78bfa; margin-bottom: 28px; font-weight: 500; letter-spacing: 0.05em; }
-.hero p { font-size: 1.05rem; color: var(--muted); max-width: 720px; margin: 0 auto 50px; line-height: 1.8; }
-.stats { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; margin-bottom: 50px; }
-.stat { text-align: center; }
-.stat-num { font-size: 2.8rem; font-weight: 900; color: #6366f1; display: block; }
-.stat-label { font-size: 0.95rem; color: var(--muted); margin-top: 6px; }
-.btn { display: inline-block; padding: 14px 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 20px 50px rgba(99,102,241,0.3); }
 
 .section { padding: 80px 24px; max-width: 1400px; margin: 0 auto; }
-.section-title { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.15em; color: #a78bfa; margin-bottom: 40px; font-weight: 700; }
+.section-title { font-size: 1.3rem; color: #e0bd77; margin-bottom: 40px; font-weight: 700; }
 
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 .cat-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; cursor: pointer; text-decoration: none; color: inherit; transition: all 0.3s; overflow: hidden; }
@@ -48,20 +58,15 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 .cat-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
 .cat-count { font-size: 0.85rem; color: var(--c); font-weight: 600; }
 
-.timeline { padding: 60px 24px; background: linear-gradient(90deg, rgba(99,102,241,0.05) 0%, transparent 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.timeline-container { max-width: 1200px; margin: 0 auto; }
-.timeline-title { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; color: #a78bfa; margin-bottom: 30px; font-weight: 700; }
-.timeline-bars { display: flex; gap: 4px; height: 40px; border-radius: 20px; overflow: hidden; background: var(--border); }
-.timeline-bar { flex: 1; background: linear-gradient(135deg, var(--c1), var(--c2)); transition: filter 0.2s; cursor: pointer; }
-.timeline-bar:hover { filter: brightness(1.2); }
-
 footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+@media print { :root { --bg:#fff; --surface:#fff; --border:#bbb; --text:#000; --muted:#333; } .hero { background:#fff; padding:0 0 16px; } .hero h1, .hero .subtitle, .hero p, .stat-num, .stat-label, .section-title, .cat-count { color:#000; } .btn { display:none; } .section { padding:16px 0; } .cat-card { break-inside:avoid; } .punch, .punch i { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .punch { break-inside:avoid; } }
 </style>
 </head>
 <body>
 
 <div class="hero">
   <div class="hero-content">
+    <div>
     <h1>History of Artificial Intelligence</h1>
     <div class="subtitle">인공지능, 더 정확히는 기계 지능의 역사</div>
     <p>선사 시대의 수량 감각에서 오늘날의 기초모델까지, 5,000년이 넘는 기술 226가지를 따라가며 직접 만져 봅니다.</p>
@@ -82,26 +87,10 @@ footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size:
     </div>
 
     <a href="#explore" class="btn">살펴보기 →</a>
-  </div>
-</div>
-
-<div class="timeline">
-  <div class="timeline-container">
-    <div class="timeline-title">기계 지능의 열세 갈래</div>
-    <div class="timeline-bars">
-      <div class="timeline-bar" style="--c1:#6366f1;--c2:#8b5cf6" onclick="location.href='category.html#A'" title="Numbers & Representation"></div>
-      <div class="timeline-bar" style="--c1:#8b5cf6;--c2:#a855f7" onclick="location.href='category.html#B'" title="Mechanical & Analog"></div>
-      <div class="timeline-bar" style="--c1:#a855f7;--c2:#ec4899" onclick="location.href='category.html#C'" title="Logic & Computation"></div>
-      <div class="timeline-bar" style="--c1:#ec4899;--c2:#f97316" onclick="location.href='category.html#D'" title="Abstraction & Programming"></div>
-      <div class="timeline-bar" style="--c1:#f97316;--c2:#eab308" onclick="location.href='category.html#E'" title="Algorithms & Structures"></div>
-      <div class="timeline-bar" style="--c1:#eab308;--c2:#22c55e" onclick="location.href='category.html#F'" title="Data & Information"></div>
-      <div class="timeline-bar" style="--c1:#22c55e;--c2:#06b6d4" onclick="location.href='category.html#G'" title="Control & Robotics"></div>
-      <div class="timeline-bar" style="--c1:#06b6d4;--c2:#3b82f6" onclick="location.href='category.html#H'" title="Classical AI & Search"></div>
-      <div class="timeline-bar" style="--c1:#3b82f6;--c2:#a855f7" onclick="location.href='category.html#I'" title="Statistical Learning"></div>
-      <div class="timeline-bar" style="--c1:#a855f7;--c2:#14b8a6" onclick="location.href='category.html#J'" title="Neural Networks"></div>
-      <div class="timeline-bar" style="--c1:#14b8a6;--c2:#f59e0b" onclick="location.href='category.html#K'" title="NLP & Transformers"></div>
-      <div class="timeline-bar" style="--c1:#f59e0b;--c2:#ec4899" onclick="location.href='category.html#L'" title="Generative Models"></div>
-      <div class="timeline-bar" style="--c1:#ec4899;--c2:#ef4444" onclick="location.href='category.html#M'" title="Reinforcement & Alignment"></div>
+    </div>
+    <div class="punch">
+      <h2>기계 지능의 열세 갈래</h2>
+      <div id="punch"></div>
     </div>
   </div>
 </div>
@@ -125,6 +114,16 @@ const COLORS = {
 const EMOJI = {'A':'🔢','B':'⚙️','C':'💡','D':'💻','E':'🔍','F':'🌐','G':'🤖','H':'🧠','I':'📊','J':'🕸️','K':'💬','L':'🎨','M':'🎯'};
 
 const grid = document.getElementById('catGrid');
+const punch = document.getElementById('punch');
+CATEGORIES.forEach(cat => {
+  const [letter, name] = cat['대분류'].split('. ');
+  const count = NODES.filter(n => n['대분류'] === cat['대분류']).length;
+  const row = document.createElement('a');
+  row.href = `category.html#${letter}`;
+  row.setAttribute('aria-label', `${name}, ${count}가지`);
+  row.innerHTML = `<b>${letter}</b><span>${name}</span><i style="width:${count * 9 - 4}px"></i>`;
+  punch.appendChild(row);
+});
 CATEGORIES.forEach(cat => {
   const letter = cat['대분류'][0];
   const color = COLORS[letter];
