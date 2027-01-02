@@ -93,7 +93,7 @@
     k.text = (x, y, s, a = {}) => {
       const { size = 15, bold, mid, end, fill = C.ink, mono, ...rest } = a;
       const e = put('text', { x, y, 'font-size': size, 'font-weight': bold ? 700 : 400, 'text-anchor': mid ? 'middle' : end ? 'end' : 'start', fill, ...rest });
-      if (mono) e.style.fontFamily = 'Consolas, Menlo, monospace';
+      if (mono) e.style.fontFamily = 'Consolas, Menlo, Pretendard, Noto Sans KR, Malgun Gothic, monospace';
       e.textContent = s;
       return e;
     };
