@@ -1,0 +1,142 @@
+/* 세 화면이 함께 쓰는 모양. 어두운 바탕에 크림색 천공카드를 놓는다. */
+:root {
+  --night: #100f0d; --night2: #1b1915; --rule: #332e24;
+  --cream: #f1e7cc; --gold: #e0bd77; --dim: #b9b2a2;
+  --card: #e8dcb8; --card2: #f6edd0; --crease: #cdbd90; --ink: #241e12; --ink2: #5a4f35; --hole: #15130f;
+  --red: #a8341a; --blue: #1d5c87;
+  --serif: 'Noto Serif KR', Georgia, 'AppleMyungjo', 'Batang', serif;
+  --sans: 'Segoe UI', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--night); scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { background: var(--night); color: var(--cream); font: 400 16px/1.7 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.card :focus-visible { outline-color: var(--red); }
+
+.card { background: var(--card); color: var(--ink); clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px); }
+
+/* 위쪽 줄 (갈래 화면, 기술 화면) */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 2px; min-height: 56px; padding: 0 16px; background: var(--night); border-bottom: 1px solid var(--rule); }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; color: var(--dim); font-size: 15px; }
+.bar a:hover { color: var(--cream); }
+.bar .home { color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; white-space: nowrap; }
+.bar .where { min-width: 0; }
+.bar .where span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .turn { margin-left: auto; display: flex; flex: none; }
+.bar .turn a { padding: 0 14px; color: var(--cream); }
+.bar .turn a[hidden] { display: none; }
+
+/* 만져 볼 수 있는 기술에는 카드 구멍 표시를 단다 */
+.hole { display: inline-block; width: 6px; height: 14px; border-radius: 1px; background: var(--gold); flex: none; }
+.card .hole { background: var(--hole); }
+
+/* 기술 화면 */
+.node { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; }
+.node .head { grid-column: 1; }
+.node .facts { grid-column: 1; }
+.node .bench { grid-column: 2; grid-row: 1 / span 2; }
+.bench .card { position: sticky; top: 72px; padding: 18px 22px 16px; }
+.when { color: var(--gold); font-size: 15px; }
+.node h1 { font: 700 30px/1.3 var(--serif); margin: 2px 0 10px; }
+.lead { font-size: 17px; line-height: 1.65; color: var(--cream); }
+.facts { margin-top: 20px; }
+.facts dt { color: var(--gold); font-size: 14px; margin-top: 14px; }
+.facts dd { color: var(--cream); font-size: 16px; line-height: 1.6; }
+.facts dd li { display: flex; gap: 8px; }
+.facts dd li::before { counter-increment: n; content: counter(n); color: var(--dim); min-width: 1em; }
+.facts dd ol { counter-reset: n; }
+
+/* 실험 */
+.todo { font-size: 17px; font-weight: 700; line-height: 1.5; padding-left: 18px; min-height: 26px; }
+.stage { position: relative; margin: 10px 0 12px; }
+.stage svg, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.stage.drag svg { touch-action: none; }
+.stage svg * { pointer-events: none; } /* 다시 그릴 때 누르던 조각이 사라져도 끌기가 이어진다 */
+.stage text { font-family: var(--sans); }
+.ctl { display: flex; flex-direction: column; gap: 8px; }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.sim-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: 600 15px/1.2 var(--sans); cursor: pointer; touch-action: manipulation; }
+.sim-btn:hover { background: var(--card2); }
+.sim-btn.primary, .sim-btn[aria-pressed="true"], .sim-btn.down { background: var(--ink); color: var(--card2); }
+.sim-btn:disabled { opacity: .38; cursor: default; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; }
+.pick .sim-btn { border-radius: 0; margin-right: -1.5px; padding: 0 13px; }
+.pick .name { font-size: 15px; margin-right: 10px; }
+.rng { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-height: 44px; font-size: 15px; }
+.rng span { white-space: nowrap; }
+.rng output { min-width: 3.1em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rng input { flex: 1; min-width: 80px; height: 44px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.rng input::-webkit-slider-runnable-track { height: 6px; background: #b9a873; border-radius: 3px; }
+.rng input::-moz-range-track { height: 6px; background: #b9a873; border-radius: 3px; }
+.rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--ink); border: 3px solid var(--card2); }
+.rng input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid var(--card2); }
+.say { min-height: 62px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--crease); font-size: 16px; line-height: 1.6; }
+.say b { color: var(--red); }
+.more { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 18px; color: var(--dim); font-size: 15px; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); }
+
+/* 실험이 없는 기술: 같은 갈래의 앞뒤 기술 */
+.near li { border-top: 1px solid var(--crease); }
+.near li:first-child { border-top: 0; }
+.near a, .near .here { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 14px; padding: 12px 8px 12px 18px; text-decoration: none; }
+.near a:hover { background: var(--card2); }
+.near .t { color: var(--ink2); font-size: 15px; padding-top: 3px; }
+.near b { font: 700 19px/1.4 var(--serif); }
+.near .d { grid-column: 2; color: var(--ink2); font-size: 15px; line-height: 1.55; }
+.near .here { background: var(--ink); color: var(--card2); }
+.near .here .t, .near .here .d { color: #d8ccaa; }
+.touch { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.touch ul { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 4px; padding-left: 10px; }
+.touch li a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 8px; text-decoration: none; font-weight: 600; }
+.touch li a:hover { background: var(--card2); }
+
+/* 갈래 화면 */
+.list { max-width: 980px; margin: 0 auto; padding: 24px 24px 64px; }
+.list h1 { font: 700 32px/1.3 var(--serif); }
+.list .lead { color: var(--dim); margin: 6px 0 18px; }
+.list .era { color: var(--gold); font-size: 15px; padding-top: 22px; }
+.list li a { display: grid; grid-template-columns: 14px minmax(0, 230px) minmax(0, 1fr); gap: 4px 12px; align-items: center; min-height: 48px; padding: 8px 6px; text-decoration: none; border-top: 1px solid var(--rule); }
+.list li a:hover { background: var(--night2); }
+.list li b { font-weight: 600; font-size: 17px; }
+.list li .d { color: var(--dim); font-size: 15px; line-height: 1.5; }
+.list .sides { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.list .sides a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); }
+
+@media (max-width: 899px) {
+  .node { display: block; padding: 12px 12px 48px; }
+  .node .head { padding: 0 4px 10px; }
+  .node h1 { font-size: 26px; margin-bottom: 4px; }
+  .lead { font-size: 16px; }
+  .facts { padding: 0 4px; }
+  .bench .card { position: static; padding: 14px 12px 12px; }
+  .todo { font-size: 16px; }
+  .say { min-height: 86px; }
+}
+@media (max-width: 620px) {
+  .bar { padding: 0 6px; }
+  .bar .home { font-size: 15px; }
+  .bar a { padding: 0 8px; }
+  .bar .where span { display: none; }
+  .bar .turn a { padding: 0 10px; }
+  .near a, .near .here { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
+  .near .d { grid-column: 1; }
+  .list { padding: 16px 14px 48px; }
+  .list h1 { font-size: 26px; }
+  .list li a { grid-template-columns: 14px minmax(0, 1fr); }
+  .list li .d { grid-column: 2; }
+}
+@media print {
+  html, body { background: #fff; color: #000; }
+  .bar, .ctl, .more { display: none; }
+  .node { display: block; }
+  .node h1, .lead, .facts dt, .facts dd, .when, .list h1, .list .lead, .list .era, .list li b, .list li .d { color: #000; }
+  .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* 옛 실험(sims-a, sims-b)이 쓰는 이름 */
+.card { --c: var(--red); --text: var(--ink); --muted: var(--ink2); --border: #a89768; --surface: var(--card2); }
+.sim-info { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }

@@ -1,218 +1,93 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
-<meta property="og:title" content="AI 기술 계보 — 기술">
-<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
-<meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
-<meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/node.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
-<title>기술 — AI 기술 계보</title>
-<style>
-:root{--bg:#0a0a0f;--surface:#111118;--border:#1e1e2e;--text:#e2e8f0;--muted:#94a3b8;--c:#6366f1}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;word-break:keep-all;overflow-wrap:break-word}
-nav{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
-.nav-back{color:var(--muted);text-decoration:none;font-size:0.85rem;display:flex;align-items:center;gap:5px;transition:color .2s}
-.nav-back:hover{color:var(--text)}
-.nav-num{font-family:monospace;font-size:0.8rem;padding:3px 8px;border-radius:5px;background:var(--c)20;color:var(--c)}
-.nav-name{font-weight:700;font-size:0.95rem}
-.nav-r{margin-left:auto;display:flex;gap:8px}
-.nav-btn{padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:0.8rem;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block}
-.nav-btn:hover{border-color:var(--c);color:var(--c)}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:calc(100vh - 53px)}
-@media(max-width:900px){.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
-.info-panel{padding:32px 28px;border-right:1px solid var(--border);overflow-y:auto;max-height:calc(100vh - 53px)}
-@media(max-width:900px){.info-panel{max-height:none;border-right:none;border-bottom:1px solid var(--border)}}
-.node-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;margin-bottom:16px}
-.node-title{font-size:1.8rem;font-weight:800;margin-bottom:8px;line-height:1.2}
-.node-era{font-size:0.8rem;color:var(--muted);margin-bottom:24px}
-.info-row{margin-bottom:16px}
-.info-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
-.info-val{font-size:0.9rem;line-height:1.6;color:var(--text)}
-.info-val.mono{background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);font-size:0.82rem}
-.kw-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.kw{padding:3px 8px;border-radius:5px;font-size:0.72rem;background:var(--c)15;color:var(--c);border:1px solid var(--c)25}
-.ai-connection{margin-top:20px;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--c)08,transparent);border:1px solid var(--c)20}
-.ai-connection-label{font-size:0.7rem;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.ai-connection-text{font-size:0.85rem;line-height:1.6}
-.node-nav{display:flex;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
-.nn-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:0.8rem;cursor:pointer;text-align:center;transition:all .2s;text-decoration:none;display:block}
-.nn-btn:hover{border-color:var(--c);color:var(--c)}
-.nn-btn span{display:block;font-size:0.65rem;color:var(--muted);margin-bottom:2px}
-.nn-btn:disabled{opacity:0.3;cursor:not-allowed}
-.sim-panel{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 53px)}
-@media(max-width:900px){.sim-panel{max-height:80vh;min-height:500px}}
-.sim-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.sim-title{font-size:0.85rem;font-weight:600}
-.sim-tag{font-size:0.72rem;padding:3px 10px;border-radius:999px;background:var(--c)15;color:var(--c);border:1px solid var(--c)30}
-.sim-body{flex:1;overflow:auto;padding:20px;position:relative}
-.sim-container{width:100%;height:100%;min-height:400px}
-.sim-info{font-size:0.8rem;color:var(--muted);margin-top:8px;line-height:1.5}
-.sim-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--c)40;background:var(--c)15;color:var(--c);font-size:0.82rem;cursor:pointer;transition:all .2s;font-family:inherit}
-.sim-btn:hover{background:var(--c)30}
-.sim-btn.primary{background:var(--c);color:white;border-color:var(--c)}
-.sim-btn.primary:hover{filter:brightness(1.15)}
-.sim-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-@media print{:root{--bg:#fff;--surface:#fff;--border:#bbb;--text:#000;--muted:#333}nav,.node-nav{display:none!important}}
-</style>
+<meta name="description" content="인공지능으로 이어지는 기술 하나하나의 시대와 원리를 읽고, 그 자리에서 직접 만져 봅니다.">
+<title>기술 · History of AI</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=0102a">
 </head>
 <body>
-<nav>
-  <a class="nav-back" href="category.html" id="navCategoryLink">← 갈래</a>
-  <span style="color:var(--border)">|</span>
-  <span class="nav-num" id="navNum">#001</span>
-  <span class="nav-name" id="navName">기술</span>
-  <div class="nav-r">
-    <a class="nav-btn" id="navCatLink" href="#">갈래</a>
-  </div>
+<nav class="bar" aria-label="이동">
+  <a class="home" href="index.html">History of AI</a>
+  <a class="where" id="cat" href="category.html"><b></b>&nbsp;<span></span></a>
+  <span class="turn"><a id="prev" href="#">이전</a><a id="next" href="#">다음</a></span>
 </nav>
 
-<div class="layout">
-  <div class="info-panel" id="infoPanel"></div>
-  <div class="sim-panel">
-    <div class="sim-header">
-      <span class="sim-title">🔬 살펴보기</span>
-      <span class="sim-tag" id="simTag">시뮬레이션</span>
-    </div>
-    <div class="sim-body">
-      <div class="sim-container" id="simContainer"></div>
-    </div>
-  </div>
-</div>
+<main class="node">
+  <header class="head" id="head"></header>
+  <section class="bench" aria-label="직접 만져 보기">
+    <div class="card"><div id="simContainer"></div><span id="simTag" hidden></span></div>
+    <div class="more" id="more"></div>
+  </section>
+  <section class="facts" id="facts"></section>
+</main>
 
-<script src="data.js?v=1226"></script>
-<script src="simulations/loader.js?v=1226"></script>
+<script src="data.js?v=0102a"></script>
+<script src="common.js?v=0102a"></script>
+<script src="simulations/loader.js?v=0102a"></script>
 <script>
-const CAT_COLORS = {'A':'#6366f1','B':'#8b5cf6','C':'#a855f7','D':'#ec4899','E':'#f97316','F':'#eab308','G':'#22c55e','H':'#06b6d4','I':'#3b82f6','J':'#a855f7','K':'#14b8a6','L':'#f59e0b','M':'#ef4444'};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let open = 0;
 
-function loadNode() {
-  const nodeId = parseInt(location.hash.replace('#','') || '1');
-  const node = NODES.find(n => n['번호'] === nodeId) || NODES[0];
-  const catLetter = node['대분류'][0];
-  const color = CAT_COLORS[catLetter] || '#6366f1';
-  const actualNodeId = node['번호'];
-  
-  document.documentElement.style.setProperty('--c', color);
-  document.getElementById('navNum').textContent = '#' + String(actualNodeId).padStart(3,'0');
-  document.getElementById('navName').textContent = node['기술 노드'];
-  document.getElementById('navCategoryLink').href = `category.html#${catLetter}`;
-  document.getElementById('navCatLink').href = `category.html#${catLetter}`;
+function show() {
+  const want = parseInt(location.hash.slice(1), 10) || 1;
+  const i = Math.max(0, NODES.findIndex((n) => n['번호'] === want));
+  const n = NODES[i], id = n['번호'], letter = letterOf(n);
+  open = id;
+  if (window.endSim) endSim();
+  if (window.simObserver) simObserver.disconnect();
+  scrollTo(0, 0);
+  document.title = nameOf(n) + ' · History of AI';
 
-  const prevNode = NODES.find(n => n['번호'] === actualNodeId - 1);
-  const nextNode = NODES.find(n => n['번호'] === actualNodeId + 1);
-  
-  const steps = (node['처리 절차'] || '').split(/→|▶/).map(s => s.trim()).filter(Boolean);
-  const kws = (node['키워드'] || '').split(';').map(s => s.trim()).filter(Boolean);
+  $('cat').href = 'category.html#' + letter;
+  $('cat').firstElementChild.textContent = letter;
+  $('cat').lastElementChild.textContent = catName(letter);
+  turn($('prev'), NODES[i - 1], '이전 기술');
+  turn($('next'), NODES[i + 1], '다음 기술');
 
-  let navHTML = '<div class="node-nav">';
-  if (prevNode) {
-    navHTML += `<a class="nn-btn" href="node.html#${prevNode['번호']}"><span>← 이전</span>${prevNode['기술 노드']}</a>`;
-  } else {
-    navHTML += '<button class="nn-btn" disabled style="opacity:0.3"><span>← 이전</span>없음</button>';
-  }
-  if (nextNode) {
-    navHTML += `<a class="nn-btn" href="node.html#${nextNode['번호']}"><span>다음 →</span>${nextNode['기술 노드']}</a>`;
-  } else {
-    navHTML += '<button class="nn-btn" disabled style="opacity:0.3"><span>다음 →</span>없음</button>';
-  }
-  navHTML += '</div>';
+  $('head').innerHTML = `<p class="when">${esc(n['대략적 시기'])}</p><h1>${esc(n['기술 노드'])}</h1><p class="lead">${esc(n['모델·학습/원리'])}</p>`;
+  const steps = String(n['처리 절차'] || '').split('→').map((s) => s.trim()).filter(Boolean);
+  const rows = [
+    ['쓰는 도구', esc(n['하드웨어/매체'])], ['다루는 것', esc(n['표상·데이터'])], ['하는 일', esc(n['대표 알고리즘·처리 방식'])],
+    ['차례', steps.length ? '<ol>' + steps.map((s) => `<li>${esc(s)}</li>`).join('') + '</ol>' : ''],
+    ['장애물 앞에서 멈추는 문제에 쓰면', esc(n['과제 처리'])], ['쓰인 곳', esc(n['적용·영향'])], ['인공지능과 이어지는 점', esc(n['AI 관련성/다음 연결'])]
+  ];
+  $('facts').innerHTML = '<dl>' + rows.filter((r) => r[1]).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('') + '</dl>';
 
-  document.getElementById('infoPanel').innerHTML = `
-    <div class="node-badge" style="background:${color}15;color:${color};border:1px solid ${color}30">
-      ${node['대분류']}
-    </div>
-    <div class="node-title">${node['기술 노드']}</div>
-    <div class="node-era">⏱ ${node['대략적 시기']} · #${actualNodeId}</div>
+  const more = SIM_MORE[id];
+  $('more').innerHTML = more ? '<span style="align-self:center">AI 학습 실험실에서 더 해 보기</span>' + more.map(([slug, t]) => `<a href="${SIM_MORE_URL}${slug}/">${t}</a>`).join('') : '';
 
-    <div class="info-row">
-      <div class="info-label">하드웨어 / 매체</div>
-      <div class="info-val">${node['하드웨어/매체'] || '—'}</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">표상 · 데이터</div>
-      <div class="info-val">${node['표상·데이터'] || '—'}</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">대표 알고리즘 · 처리 방식</div>
-      <div class="info-val">${node['대표 알고리즘·처리 방식'] || '—'}</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">처리 절차</div>
-      <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">
-        ${steps.length > 0 ? steps.map((s, i) => `<div style="font-size:0.85rem;color:var(--text)"><span style="color:var(--c);font-weight:700">${i + 1}.</span> ${s}</div>`).join('') : '<div class="info-val">—</div>'}
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">모델 · 학습 원리</div>
-      <div class="info-val">${node['모델·학습/원리'] || '—'}</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">과제 처리 예시</div>
-      <div class="info-val mono">${node['과제 처리'] || '—'}</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">키워드</div>
-      <div class="kw-list">${kws.length > 0 ? kws.map(k => `<span class="kw">${k}</span>`).join('') : '<span class="info-val">—</span>'}</div>
-    </div>
-    <div class="ai-connection">
-      <div class="ai-connection-label">→ AI 관련성 / 다음 연결</div>
-      <div class="ai-connection-text">${node['AI 관련성/다음 연결'] || '—'}</div>
-    </div>
-    ${navHTML}
-  `;
-
-  // 화이트리스트에 있고 실제 함수가 있을 때만 인터랙티브 시뮬레이션 실행.
-  // 그 외에는 개념 흐름을 보여 준다.
-  const runSim = () => {
-    if (window.simObserver) window.simObserver.disconnect();
-    const whitelisted = window.SIM_WHITELIST && window.SIM_WHITELIST.has(actualNodeId);
-    if (whitelisted && window.SIM_MAP && typeof window.SIM_MAP[actualNodeId] === 'function') {
-      try {
-        window.SIM_MAP[actualNodeId]();
-      } catch (err) {
-        console.error('Simulation error for node', actualNodeId, err);
-        conceptState(node);
-      }
-    } else {
-      conceptState(node);
-    }
-  };
-
-  // 로더가 완료될 때까지 대기 (화이트리스트는 즉시 사용 가능)
-  const waitForSims = () => {
-    if (window.simLoaded) {
-      runSim();
-    } else {
-      setTimeout(waitForSims, 150);
-    }
-  };
-  waitForSims();
+  if (!SIM_WHITELIST.has(id)) return near(n);
+  $('simContainer').replaceChildren();
+  loadSim(id).then((run) => { if (open === id) run(); }).catch(() => { if (open === id) near(n); });
 }
 
-// 시뮬레이션이 없는 노드는 개념 흐름도를 보여 준다.
-function conceptState(node) {
-  document.getElementById('simTag').textContent = '개념 흐름';
-  const boxes = [
-    node['표상·데이터'],
-    node['대표 알고리즘·처리 방식'],
-    node['모델·학습/원리'],
-    node['과제 처리']
-  ].filter(Boolean);
-  const flow = boxes.map((b, i) =>
-    '<div style="padding:10px 16px;border-radius:10px;border:1px solid var(--border);background:#ffffff05;color:var(--text);max-width:320px;text-align:center;font-size:0.85rem">' + b + '</div>' +
-    (i < boxes.length - 1 ? '<div style="color:var(--muted);font-size:16px">↓</div>' : '')
-  ).join('');
-  document.getElementById('simContainer').innerHTML =
-    '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:400px;text-align:center;padding:20px">' +
-      '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px">' + flow + '</div>' +
-    '</div>';
+function turn(a, n, label) {
+  a.hidden = !n;
+  if (n) { a.href = '#' + n['번호']; a.title = nameOf(n); a.setAttribute('aria-label', `${label} ${nameOf(n)}`); }
 }
 
-window.addEventListener('hashchange', loadNode);
-loadNode();
+// 실험이 없는 기술: 같은 갈래에서 바로 앞과 뒤에 나온 기술, 그리고 만져 볼 수 있는 것
+function near(n) {
+  const letter = letterOf(n);
+  const mates = NODES.filter((m) => letterOf(m) === letter).sort(byTime);
+  const at = mates.indexOf(n);
+  const item = (m) => {
+    const inside = `<span class="t">${esc(m['대략적 시기'])}</span><b>${esc(m['기술 노드'])}</b><span class="d">${esc(m['모델·학습/원리'])}</span>`;
+    return m === n ? `<li><div class="here" aria-current="true">${inside}</div></li>` : `<li><a href="#${m['번호']}">${inside}</a></li>`;
+  };
+  const live = mates.filter((m) => SIM_WHITELIST.has(m['번호']));
+  $('simContainer').innerHTML = `<p class="todo">${catName(letter)} 갈래에서 앞뒤로 나온 기술</p>
+    <ol class="near">${mates.slice(Math.max(0, at - 1), at + 2).map(item).join('')}</ol>` +
+    (live.length ? `<div class="touch"><p class="todo">이 갈래에서 만져 볼 수 있는 것</p><ul>${live.map((m) => `<li><a href="#${m['번호']}"><i class="hole"></i>${esc(m['기술 노드'])}</a></li>`).join('')}</ul></div>` : '');
+}
+
+addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>

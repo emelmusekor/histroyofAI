@@ -4,144 +4,155 @@
 <meta charset="UTF-8">
 <script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta name="description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 시대순으로 보고 직접 만져 봅니다.">
 <meta property="og:title" content="History of Artificial Intelligence">
-<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 갈래별로 살펴보고 직접 만져 봅니다.">
+<meta property="og:description" content="주판과 해석기관에서 트랜스포머와 AI 에이전트까지, 인공지능으로 이어지는 기술 226가지를 시대순으로 보고 직접 만져 봅니다.">
 <meta property="og:image" content="https://emelmusekor.github.io/shots/historyofai.webp">
 <meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23111118%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%236366f1%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23a855f7%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2719%27%20r%3D%274%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M8%2022L16%2010L25%2019%27%20stroke%3D%27%23e2e8f0%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E">
 <title>History of Artificial Intelligence</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=0102a">
 <style>
-:root {
-  --bg: #0a0a0f; --surface: #111118; --border: #1e1e2e; --text: #e2e8f0; --muted: #94a3b8;
-  --A: #6366f1; --B: #8b5cf6; --C: #a855f7; --D: #ec4899; --E: #f97316; --F: #eab308;
-  --G: #22c55e; --H: #06b6d4; --I: #3b82f6; --J: #a855f7; --K: #14b8a6; --L: #f59e0b; --M: #ef4444;
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 372px; grid-template-rows: auto 1fr; column-gap: 40px; max-width: 1240px; margin: 0 auto; padding: 0 28px 72px; }
+.intro { padding: 44px 0 30px; }
+.intro h1 { font: 700 clamp(34px, 4.6vw, 54px)/1.14 var(--serif); }
+.intro .sub { font: 400 19px/1.6 var(--serif); color: var(--gold); margin-top: 10px; }
+.intro p { color: var(--dim); font-size: 17px; margin-top: 12px; max-width: 34em; }
+.intro p b { color: var(--cream); }
+.intro .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 22px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; border-radius: 3px; }
+.intro .go:hover { background: var(--card2); }
+
+/* 천공카드: 한 줄이 한 갈래, 구멍 하나가 기술 하나. 뚫린 구멍은 만져 볼 수 있는 기술이다. */
+.deck { grid-column: 2; grid-row: 1 / span 2; padding-top: 16px; }
+.deck .card { position: sticky; top: 16px; padding: 14px 14px 10px; }
+.deck h2 { font-size: 15px; font-weight: 700; margin: 0 0 8px 24px; }
+.cats button { display: grid; grid-template-columns: 20px minmax(0, 1fr) 138px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 0; border-top: 1px solid var(--crease); background: none; text-align: left; font-size: 15px; line-height: 1.25; cursor: pointer; }
+.cats button:hover { background: var(--card2); }
+.cats button[aria-pressed="true"] { background: var(--ink); color: var(--card2); }
+.cats b { font-family: Consolas, Menlo, monospace; font-size: 16px; }
+.cats .nick { display: none; }
+.cats svg { width: 138px; height: 14px; display: block; }
+.cats svg .on { fill: var(--hole); } .cats svg .off { fill: none; stroke: #a89768; }
+.cats [aria-pressed="true"] svg .on { fill: var(--gold); } .cats [aria-pressed="true"] svg .off { stroke: #7d7152; }
+.cats .all { display: none; }
+.pickinfo { border-top: 1px solid var(--crease); padding: 8px 8px 2px; font-size: 15px; line-height: 1.5; min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.pickinfo a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* 시대순 표 */
+.years { grid-column: 1; }
+.years h2 { font: 700 22px/1.4 var(--serif); }
+.find { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+.find input { margin-left: auto; width: 220px; min-height: 44px; padding: 0 12px; background: var(--night2); border: 1px solid #4a4334; border-radius: 3px; font-size: 16px; }
+.find input::placeholder { color: #9b9483; }
+.years section { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 12px; border-top: 1px solid var(--rule); padding: 6px 0; }
+.years h3 { font: 700 17px/1.45 var(--serif); color: var(--gold); padding-top: 10px; transition: opacity .2s; }
+.years ul { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.years li a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; text-decoration: none; color: var(--dim); font-size: 16px; line-height: 1.3; transition: opacity .2s; }
+.years li a:hover { background: var(--night2); color: var(--cream); }
+.years li small { font: 400 13px/1 Consolas, Menlo, monospace; color: #9b9483; }
+.years .live { color: var(--cream); font-weight: 600; }
+.years.some li a, .years.some h3 { opacity: .25; }
+.years.some li a.hit, .years.some h3.hit { opacity: 1; }
+.years.some li a.hit { color: var(--cream); }
+.years .none { color: var(--dim); padding: 14px 0; }
+@media (pointer: fine) { .years li a { min-height: 36px; } .years h3 { padding-top: 6px; } }
+
+@media (max-width: 899px) {
+  .top { display: block; padding: 0 14px 56px; }
+  .intro { padding: 26px 2px 20px; }
+  .intro .sub { font-size: 17px; }
+  .deck { position: sticky; top: 0; z-index: 3; padding: 0; margin: 0 -14px 14px; background: var(--night); }
+  .deck .card { position: static; clip-path: none; padding: 8px 10px 4px; }
+  .deck h2 { display: none; }
+  .cats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cats button { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 0; border: 1px solid #a89768; text-align: center; }
+  .cats .full, .cats svg { display: none; }
+  .cats .nick { display: block; font-size: 13px; line-height: 1.1; }
+  .cats .all { display: flex; }
+  .pickinfo { border: 0; padding: 4px 4px 2px; min-height: 48px; justify-content: space-between; flex-wrap: nowrap; }
+  .pickinfo a { white-space: nowrap; }
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { word-break: keep-all; overflow-wrap: break-word; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, 'Malgun Gothic', sans-serif; }
-
-.hero { padding: 72px 24px 64px; background: #100f0d; border-bottom: 1px solid #2c281f; }
-.hero-content { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,520px); gap: 56px; align-items: center; }
-.hero h1, .hero .subtitle, .stat-num { font-family: 'Noto Serif KR', Georgia, 'Batang', serif; }
-.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.12; margin-bottom: 18px; color: #f1e7cc; }
-.hero .subtitle { font-size: 1.2rem; color: #e0bd77; margin-bottom: 18px; }
-.hero p { font-size: 1.05rem; color: #b9b2a2; margin-bottom: 32px; line-height: 1.8; }
-.hero, .hero * { word-break: keep-all; }
-.stats { display: flex; gap: 36px; margin-bottom: 36px; }
-.stat-num { font-size: 2.3rem; font-weight: 700; color: #f1e7cc; display: block; }
-.stat-label { font-size: 0.95rem; color: #b9b2a2; }
-.btn { display: inline-block; padding: 14px 36px; border-radius: 4px; background: #e8dcb8; color: #241e12; text-decoration: none; font-weight: 700; }
-.btn:hover { background: #f5ebcb; }
-/* 천공카드: 한 줄이 한 갈래, 구멍 하나가 기술 하나 */
-.punch { background: #e8dcb8; color: #241e12; padding: 20px 18px 14px; border-radius: 8px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%, 0 34px); }
-.punch h2 { font-size: 0.95rem; font-weight: 700; margin: 0 0 10px 30px; }
-.punch a { display: grid; grid-template-columns: 18px minmax(0,1fr) 178px; gap: 8px; align-items: center; min-height: 34px; padding: 3px 4px; color: inherit; text-decoration: none; border-top: 1px solid #cdbd90; font-size: 0.82rem; line-height: 1.3; }
-.punch a:hover, .punch a:focus-visible { background: #f6edd0; }
-.punch b { font-family: Consolas, monospace; }
-.punch i { display: block; height: 13px; background: repeating-linear-gradient(90deg, #15130f 0 5px, transparent 5px 9px); }
-@media (max-width: 900px) { .hero-content { grid-template-columns: minmax(0,1fr); gap: 40px; max-width: 620px; } }
-@media (max-width: 480px) {
-  .hero { padding: 44px 16px 40px; }
-  .stats { gap: 24px; } .stat-num { font-size: 1.9rem; }
-  .punch a { grid-template-columns: 18px minmax(0,1fr); row-gap: 3px; min-height: 44px; }
-  .punch i { grid-column: 2; height: 10px; }
+@media (max-width: 620px) {
+  .years section { grid-template-columns: minmax(0, 1fr); }
+  .find { flex-wrap: wrap; }
+  .find input { margin: 0; width: 100%; }
 }
-
-.section { padding: 80px 24px; max-width: 1400px; margin: 0 auto; }
-.section-title { font-size: 1.3rem; color: #e0bd77; margin-bottom: 40px; font-weight: 700; }
-
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-.cat-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; cursor: pointer; text-decoration: none; color: inherit; transition: all 0.3s; overflow: hidden; }
-.cat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--c); }
-.cat-card:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 0 20px 40px var(--c)20; }
-.cat-letter { display: inline-block; width: 48px; height: 48px; border-radius: 12px; background: var(--c)20; border: 1px solid var(--c)40; color: var(--c); font-size: 1.4rem; font-weight: 800; line-height: 48px; text-align: center; margin-bottom: 16px; }
-.cat-name { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-.cat-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
-.cat-count { font-size: 0.85rem; color: var(--c); font-weight: 600; }
-
-footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
-@media print { :root { --bg:#fff; --surface:#fff; --border:#bbb; --text:#000; --muted:#333; } .hero { background:#fff; padding:0 0 16px; } .hero h1, .hero .subtitle, .hero p, .stat-num, .stat-label, .section-title, .cat-count { color:#000; } .btn { display:none; } .section { padding:16px 0; } .cat-card { break-inside:avoid; } .punch, .punch i { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .punch { break-inside:avoid; } }
+@media print { .find input, .go, .deck { display: none; } .top { display: block; } .intro h1, .intro p, .intro p b, .intro .sub, .years h2, .years h3, .years li a, .years .live, .years li small { color: #000; } .hole { background: #000; } }
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="hero-content">
-    <div>
+<main class="top">
+  <header class="intro">
     <h1>History of Artificial Intelligence</h1>
-    <div class="subtitle">인공지능, 더 정확히는 기계 지능의 역사</div>
-    <p>선사 시대의 수량 감각에서 오늘날의 기초모델까지, 5,000년이 넘는 기술 226가지를 따라가며 직접 만져 봅니다.</p>
-
-    <div class="stats">
-      <div class="stat">
-        <span class="stat-num">226</span>
-        <div class="stat-label">기술</div>
-      </div>
-      <div class="stat">
-        <span class="stat-num">13</span>
-        <div class="stat-label">갈래</div>
-      </div>
-      <div class="stat">
-        <span class="stat-num">5000+</span>
-        <div class="stat-label">년의 역사</div>
-      </div>
+    <p class="sub">인공지능, 더 정확히는 기계 지능의 역사</p>
+    <p id="count"></p>
+    <a class="go" id="go" href="#">아무거나 하나 만져 보기</a>
+  </header>
+  <aside class="deck" aria-label="갈래 고르기">
+    <div class="card">
+      <h2>갈래를 누르면 시대순 표에서 그 갈래만 밝아집니다</h2>
+      <div class="cats" id="cats"></div>
+      <div class="pickinfo" id="info" aria-live="polite"></div>
     </div>
+  </aside>
+  <section class="years" id="years">
+    <div class="find"><h2>시대순으로 보기</h2><input type="search" id="q" placeholder="기술 이름 찾기" aria-label="기술 이름 찾기"></div>
+    <div id="table"></div>
+    <p class="none" id="none" hidden>그런 이름의 기술은 없습니다.</p>
+  </section>
+</main>
 
-    <a href="#explore" class="btn">살펴보기 →</a>
-    </div>
-    <div class="punch">
-      <h2>기계 지능의 열세 갈래</h2>
-      <div id="punch"></div>
-    </div>
-  </div>
-</div>
-
-<div id="explore" class="section">
-  <h2 class="section-title">갈래별로 보기</h2>
-  <div class="cat-grid" id="catGrid"></div>
-</div>
-
-<footer>
-  <p><strong>History of Artificial Intelligence</strong> — 5,000년이 넘는 기계 지능의 역사</p>
-  <p style="margin-top: 12px; font-size: 0.85rem;">13개 갈래, 226가지 기술</p>
-</footer>
-
-<script src="data.js?v=1226"></script>
+<script src="data.js?v=0102a"></script>
+<script src="common.js?v=0102a"></script>
+<script src="simulations/loader.js?v=0102a"></script>
 <script>
-const COLORS = {
-  'A':'#6366f1','B':'#8b5cf6','C':'#a855f7','D':'#ec4899','E':'#f97316','F':'#eab308',
-  'G':'#22c55e','H':'#06b6d4','I':'#3b82f6','J':'#a855f7','K':'#14b8a6','L':'#f59e0b','M':'#ef4444'
-};
-const EMOJI = {'A':'🔢','B':'⚙️','C':'💡','D':'💻','E':'🔍','F':'🌐','G':'🤖','H':'🧠','I':'📊','J':'🕸️','K':'💬','L':'🎨','M':'🎯'};
+const $ = (id) => document.getElementById(id);
+const live = (n) => SIM_WHITELIST.has(n['번호']);
+const lives = NODES.filter(live);
+$('count').innerHTML = `선사 시대의 수량 감각에서 오늘날의 기초모델까지 기술 <b>${NODES.length}가지</b>를 시대순으로 놓았습니다. <i class="hole"></i> 표시가 있는 <b>${lives.length}가지</b>는 직접 만져 볼 수 있습니다.`;
+const roll = () => { $('go').href = 'node.html#' + lives[Math.floor(Math.random() * lives.length)]['번호']; };
+roll();
+$('go').addEventListener('pointerdown', roll);
+addEventListener('pageshow', roll);
 
-const grid = document.getElementById('catGrid');
-const punch = document.getElementById('punch');
-CATEGORIES.forEach(cat => {
-  const [letter, name] = cat['대분류'].split('. ');
-  const count = NODES.filter(n => n['대분류'] === cat['대분류']).length;
-  const row = document.createElement('a');
-  row.href = `category.html#${letter}`;
-  row.setAttribute('aria-label', `${name}, ${count}가지`);
-  row.innerHTML = `<b>${letter}</b><span>${name}</span><i style="width:${count * 9 - 4}px"></i>`;
-  punch.appendChild(row);
-});
-CATEGORIES.forEach(cat => {
-  const letter = cat['대분류'][0];
-  const color = COLORS[letter];
-  const count = NODES.filter(n => n['대분류'] === cat['대분류']).length;
-  const card = document.createElement('a');
-  card.className = 'cat-card';
-  card.href = `category.html#${letter}`;
-  card.style.setProperty('--c', color);
-  card.innerHTML = `
-    <div class="cat-letter">${EMOJI[letter]}</div>
-    <div class="cat-name">${cat['대분류'].split('. ')[1] || cat['대분류']}</div>
-    <div class="cat-desc">${cat['핵심 성격']}</div>
-    <div class="cat-count">${count}가지</div>
-  `;
-  grid.appendChild(card);
-});
+// 천공카드
+let letter = '';
+const holes = (all, on) => '<svg viewBox="0 0 138 14" aria-hidden="true">' + Array.from({ length: all }, (_, i) => `<rect class="${i < on ? 'on' : 'off'}" x="${i * 7 + 0.5}" y="0.5" width="4" height="13"/>`).join('') + '</svg>';
+$('cats').innerHTML = '<button type="button" class="all" data-c="" aria-pressed="true"><b>모두</b></button>' + Object.keys(CAT).map((c) => {
+  const mates = NODES.filter((n) => letterOf(n) === c);
+  return `<button type="button" data-c="${c}" aria-pressed="false" aria-label="${c} ${catName(c)}"><b>${c}</b><span class="full">${catName(c)}</span><span class="nick">${CAT[c][1]}</span>${holes(mates.length, mates.filter(live).length)}</button>`;
+}).join('');
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { letter = letter === b.dataset.c ? '' : b.dataset.c; $('q').value = ''; light(true); } });
+
+// 시대순 표
+$('table').innerHTML = ERAS.map((era, i) => {
+  const list = NODES.filter((n) => eraIndex(n) === i).sort((a, b) => a['번호'] - b['번호']);
+  return `<section><h3>${era.name}</h3><ul>` + list.map((n) => `<li><a href="node.html#${n['번호']}" data-c="${letterOf(n)}"${live(n) ? ' class="live"' : ''}><small>${letterOf(n)}</small>${live(n) ? '<i class="hole"></i>' : ''}${nameOf(n)}</a></li>`).join('') + '</ul></section>';
+}).join('');
+const links = [...$('table').querySelectorAll('a')];
+const words = new Map(links.map((a, i) => [a, a.lastChild.textContent.toLowerCase().replace(/\s/g, '')]));
+
+// 고른 갈래(또는 찾는 이름)만 밝게 한다.
+function light(move) {
+  const q = $('q').value.trim().toLowerCase().replace(/\s/g, '');
+  const some = !!(letter || q);
+  $('years').classList.toggle('some', some);
+  links.forEach((a) => a.classList.toggle('hit', some && (!letter || a.dataset.c === letter) && (!q || words.get(a).includes(q))));
+  const hits = links.filter((a) => a.classList.contains('hit'));
+  $('table').querySelectorAll('section').forEach((s) => s.firstElementChild.classList.toggle('hit', !!s.querySelector('a.hit')));
+  $('cats').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === letter)));
+  $('none').hidden = !q || hits.length > 0;
+  $('info').innerHTML = letter
+    ? `<span>${letter} ${catName(letter)} ${hits.length}가지</span><a href="category.html#${letter}">설명과 함께 보기</a>`
+    : innerWidth < 900 ? '<span>갈래를 누르면 아래 표에서 그 갈래만 밝아집니다.</span>' : '<span>까만 구멍은 만져 볼 수 있는 기술입니다.</span>';
+  // 밝아진 이름이 화면 밖에만 있으면 첫 이름이 있는 시대로 옮겨 준다.
+  if (!move || !hits.length) return;
+  const top = innerWidth < 900 ? $('cats').closest('.deck').getBoundingClientRect().height : 0;
+  const seen = hits.some((a) => { const r = a.getBoundingClientRect(); return r.top >= top && r.bottom <= innerHeight; });
+  if (!seen) scrollTo({ top: scrollY + hits[0].closest('section').getBoundingClientRect().top - top - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+$('q').addEventListener('input', () => { letter = ''; light(true); });
+light(false);
 </script>
-
 </body>
 </html>
