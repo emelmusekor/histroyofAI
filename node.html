@@ -7,7 +7,7 @@
 <meta name="description" content="인공지능으로 이어지는 기술 하나하나의 시대와 원리를 읽고, 그 자리에서 직접 만져 봅니다.">
 <title>기술 · History of AI</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=0102e">
+<link rel="stylesheet" href="style.css?v=0103a">
 </head>
 <body>
 <nav class="bar" aria-label="이동">
@@ -19,15 +19,15 @@
 <main class="node">
   <header class="head" id="head"></header>
   <section class="bench" aria-label="직접 만져 보기">
-    <div class="card"><div id="simContainer"></div><span id="simTag" hidden></span></div>
+    <div class="card"><div id="simContainer"></div></div>
     <div class="more" id="more"></div>
   </section>
   <section class="facts" id="facts"></section>
 </main>
 
-<script src="data.js?v=0102e"></script>
-<script src="common.js?v=0102e"></script>
-<script src="simulations/loader.js?v=0102e"></script>
+<script src="data.js?v=0103a"></script>
+<script src="common.js?v=0103a"></script>
+<script src="simulations/loader.js?v=0103a"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -39,7 +39,6 @@ function show() {
   const n = NODES[i], id = n['번호'], letter = letterOf(n);
   open = id;
   if (window.endSim) endSim();
-  if (window.simObserver) simObserver.disconnect();
   scrollTo(0, 0);
   document.title = nameOf(n) + ' · History of AI';
 

@@ -134,7 +134,10 @@
       const show = () => { out.textContent = fmt ? fmt(+i.value) : i.value; };
       i.addEventListener('input', () => { show(); fn(+i.value); });
       show();
-      return { set(v) { i.value = v; show(); }, get: () => +i.value };
+      return {
+        set(v) { i.value = v; show(); }, get: () => +i.value,
+        scale(name, lo, hi, st, v) { l.firstChild.textContent = name; i.min = lo; i.max = hi; i.step = st; i.value = v; show(); }
+      };
     };
     // '한 걸음'과 '자동' 단추. step()이 false를 돌려주면 스스로 멈춘다.
     k.play = ({ step, ms = 300, one = '한 걸음', auto = '자동' }) => {

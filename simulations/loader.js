@@ -27,15 +27,9 @@ window.SIM_MORE = {
   207: [['gridworld', '강화학습']], 210: [['gridworld', '강화학습']]
 };
 
-// 캔버스는 CSS 변수를 못 읽으므로 실험 칸에 정해진 색을 값으로 꺼내 준다.
-window.simColor = function (name) {
-  const box = document.getElementById('simContainer') || document.documentElement;
-  return getComputedStyle(box).getPropertyValue(name || '--c').trim() || '#a8341a';
-};
-
 // 기술 하나를 열 때 공통 도구와 그 번호가 든 파일만 부른다.
 (function () {
-  const V = '0102e', got = {};
+  const V = '0103a', got = {};
   const load = (name) => got[name] || (got[name] = new Promise((ok, no) => {
     const s = document.createElement('script');
     s.src = `simulations/${name}.js?v=${V}`;
@@ -48,20 +42,3 @@ window.simColor = function (name) {
     return file ? load('kit').then(() => load(file)).then(() => window.SIM_MAP[id]) : Promise.resolve(null);
   };
 })();
-
-// 옛 실험(sims-a, sims-b)의 글 안에 적힌 onclick 따위를 함수 안 변수에 묶어 준다.
-window.bindSim = function (evaluate) {
-  const box = document.getElementById('simContainer');
-  const bind = () => box.querySelectorAll('[onclick],[oninput],[onchange]').forEach((el) => {
-    ['onclick', 'oninput', 'onchange'].forEach((name) => {
-      const code = el.getAttribute(name);
-      if (code === null) return;
-      el.removeAttribute(name);
-      el[name] = evaluate('(function () {' + code + '})');
-    });
-  });
-  if (window.simObserver) window.simObserver.disconnect();
-  window.simObserver = new MutationObserver(bind);
-  window.simObserver.observe(box, { childList: true, subtree: true });
-  bind();
-};
