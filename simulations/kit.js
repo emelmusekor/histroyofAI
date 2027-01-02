@@ -1,6 +1,7 @@
 // 실험이 함께 쓰는 도구. 실험 하나는 lab({...})을 한 번 불러 시작한다.
 //   todo  할 일 한 줄        draw(k)  그림을 처음부터 다시 그린다
 //   ratio 그림 높이 비율     down/move/up, tap  누르기와 끌기 (그림 안 좌표)
+//   tall  넓은 화면에서 그림을 어디까지 키울지 (너비의 몇 배, 보통 0.9)
 // 그림은 실제 화면 크기(k.W, k.H)로 그려서 휴대폰에서도 글자가 작아지지 않는다.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
@@ -164,8 +165,9 @@
       if (board) return k.redraw();
       const wide = innerWidth >= 900;
       const rest = card.offsetHeight - stage.offsetHeight;
-      const room = innerHeight - 56 - rest - (wide ? 32 : 16);
-      const want = W * (typeof o.ratio === 'function' ? o.ratio(W) : o.ratio || (k.narrow ? 0.86 : 0.68));
+      const room = innerHeight - 56 - rest - (wide ? 52 : 16);
+      const ratio = typeof o.ratio === 'function' ? o.ratio(W) : o.ratio || (k.narrow ? 0.86 : 0.68);
+      const want = W * (wide ? o.tall || Math.max(ratio, 0.9) : ratio);   // 넓은 화면에서는 단추 위 빈자리까지 그림을 키운다
       k.H = Math.round(Math.max(o.min || (k.narrow ? 250 : 260), Math.min(want, room)));
       stage.style.height = k.H + 'px';
       const d = Math.min(2, devicePixelRatio || 1);

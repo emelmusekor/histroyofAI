@@ -3,8 +3,9 @@
 window.SIM_FILES = {
   'sims-a': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
   'sims-b': [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
-  'sims-cd': [36, 39, 40],
-  'sims-ef': [73, 74, 75, 76, 77, 78, 84]
+  'sims-cd': [36, 39, 40, 51, 55, 63],
+  'sims-ef': [73, 74, 75, 76, 77, 78, 84, 95, 96, 97],
+  'sims-gh': [103, 105, 108, 125, 131]
 };
 window.SIM_MAP = {};
 window.SIM_WHITELIST = new Set(Object.values(window.SIM_FILES).flat());
@@ -32,7 +33,7 @@ window.simColor = function (name) {
 
 // 기술 하나를 열 때 공통 도구와 그 번호가 든 파일만 부른다.
 (function () {
-  const V = '0102a', got = {};
+  const V = '0102b', got = {};
   const load = (name) => got[name] || (got[name] = new Promise((ok, no) => {
     const s = document.createElement('script');
     s.src = `simulations/${name}.js?v=${V}`;

@@ -105,7 +105,7 @@
       ratio: (W) => (W < 480 ? 0.72 : 0.5),
       draw(k) {
         k.todo(`작은 수부터 차례로 든 서랍입니다. ${josa(goal, '을/를')} 찾을 때까지 서랍을 눌러 엽니다.`);
-        const { C, W, H } = k, cw = W / Q, ch = Math.min(H / R, cw * 1.05), y0 = (H - ch * R) / 2;
+        const { C, W, H } = k, cw = W / Q, ch = Math.min(H / R, cw * 1.4), y0 = (H - ch * R) / 2;
         geo = { cw, ch, y0 };
         for (let i = 0; i < N; i++) {
           const x = (i % Q) * cw, y = y0 + Math.floor(i / Q) * ch, out = i < lo || i > hi, hit = found && arr[i] === goal;
@@ -129,7 +129,7 @@
   // 75, 76, 78 칸으로 된 지도에서 길 찾기
   const gridLab = (id) => {
     const narrow = document.getElementById('simContainer').clientWidth < 480;
-    const X = narrow ? 8 : 11, Y = narrow ? 7 : 7, N = X * Y, S = Math.floor(Y / 2) * X, G = S + X - 1;
+    const X = narrow ? 8 : 11, Y = narrow ? 7 : 8, N = X * Y, S = Math.floor(Y / 2) * X, G = S + X - 1;
     let walls, heur = true, res, shown, geo, paint, last;
     const near = (c) => { const x = c % X, y = (c / X) | 0, a = []; if (x < X - 1) a.push(c + 1); if (y < Y - 1) a.push(c + X); if (x > 0) a.push(c - 1); if (y > 0) a.push(c - X); return a.filter((d) => !walls.has(d)); };
     const dist = (c) => Math.abs(c % X - G % X) + Math.abs(((c / X) | 0) - ((G / X) | 0));
@@ -195,7 +195,7 @@
     };
     const k = lab({
       todo: { 75: '칸을 눌러 벽을 놓거나 지우고, 한 길로 끝까지 들어가 보는 탐색을 봅니다.', 76: '칸을 눌러 벽을 놓거나 지우고, 가까운 칸부터 번져 가는 탐색을 봅니다.', 78: '칸을 눌러 벽을 놓거나 지우고, 남은 거리를 어림하며 찾는 탐색을 봅니다.' }[id],
-      ratio: () => Y / X,
+      ratio: () => Y / X, tall: Y / X,
       draw(k) {
         const { C, W, H } = k, s = Math.floor(Math.min(W / X, H / Y)), x0 = (W - s * X) / 2, y0 = (H - s * Y) / 2;
         geo = { s, x0, y0 };
@@ -374,6 +374,194 @@
     k.btn('새 판', () => { deal(newSeed()); k.redraw(); k.say('점수를 새로 놓았습니다. 상대가 무엇을 고를지 먼저 생각하고 길을 고릅니다.'); }, true);
     k.say('아래 점수 아홉 개를 보고, 상대가 고를 점수까지 생각해서 길을 고르세요.');
     k.peek = () => ({ leaf, mine, lows: [0, 1, 2].map(low), root: root(), tries, sum, best });
+    k.start();
+  };
+
+  // 95 TF-IDF: 그 글에 자주, 다른 글에는 드물게 나오는 낱말에 높은 점수를 준다
+  SIM_MAP[95] = function () {
+    const DOCS = ['로봇 상자 로봇 바퀴 길 공장', '고양이 길 상자 잠 고양이 집', '지도 길 학교 길 집 다리', '로봇 청소 집 먼지 길 고양이', '바퀴 자전거 길 다리 자전거 학교', '공장 먼지 상자 로봇 팔 상자'].map((d) => d.split(' '));
+    const N = DOCS.length, df = {};
+    DOCS.forEach((d) => new Set(d).forEach((w) => { df[w] = (df[w] || 0) + 1; }));
+    const idf = (w) => Math.log(N / df[w]);
+    const score = (d, w) => d.filter((x) => x === w).length / d.length * idf(w);
+    const top = Math.max(...DOCS.flatMap((d) => d.map((w) => score(d, w))));
+    let ask = new Set(['로봇']), geo;
+    const total = (d) => [...ask].reduce((s, w) => s + score(d, w), 0);
+    const two = (v) => (Math.round(v * 100) / 100).toFixed(2);
+    const k = lab({
+      todo: '낱말을 눌러 검색어로 고르면, 여섯 글의 점수가 바뀝니다.',
+      ratio: (W) => (W < 480 ? 1.02 : 0.62),
+      draw(k) {
+        const { C, W, H } = k, rh = H / N, x0 = k.narrow ? 0 : 26, ww = k.narrow ? W / 6 : (W * 0.68 - x0) / 6, ch = k.narrow ? rh - 16 : Math.min(rh - 12, 70);
+        const tot = DOCS.map(total), best = Math.max(...tot), max = Math.max(best, 0.3);
+        geo = { rh, x0, ww };
+        DOCS.forEach((d, i) => {
+          const y = i * rh + 4, win = best > 0 && tot[i] === best;
+          if (!k.narrow) k.mark(10, y + ch / 2, i + 1, { size: 15, bold: win, fill: win ? C.red : C.soft });
+          d.forEach((w, j) => {
+            const x = x0 + j * ww, on = ask.has(w), s = score(d, w) / top;
+            k.rect(x + 2, y, ww - 4, ch, C.ink, { 'fill-opacity': (s > 0.45 ? 0.62 + (s - 0.45) * 0.69 : 0.04 + s * 0.84).toFixed(3), stroke: on ? C.red : C.mid, 'stroke-width': on ? 3.5 : 1 });
+            k.mark(x + ww / 2, y + ch / 2, w, { size: k.narrow ? 14 : 16, bold: on, fill: s > 0.45 ? C.light : C.ink });
+          });
+          // 검색 점수
+          if (k.narrow) { const v = tot[i] / max * (W - 64); k.text(3, y + ch + 11, i + 1, { size: 13, bold: win, fill: win ? C.red : C.soft }); k.rect(16, y + ch + 3, v, 7, win ? C.red : C.soft); if (ask.size) k.text(v + 22, y + ch + 11, two(tot[i]), { size: 13, bold: win }); }
+          else { const bx = W * 0.68 + 14, bw = W - bx - 44, v = tot[i] / max * bw; k.rect(bx, y + ch / 2 - 9, v, 18, win ? C.red : C.soft); if (ask.size) k.text(bx + v + 6, y + ch / 2 + 5, two(tot[i]), { size: 15, bold: win }); }
+        });
+      },
+      tap(x, y) {
+        const i = Math.floor(y / geo.rh), j = Math.floor((x - geo.x0) / geo.ww), w = DOCS[i] && DOCS[i][j];
+        if (!w || x < geo.x0) return;
+        if (ask.has(w)) ask.delete(w); else ask.add(w);
+        k.redraw();
+        if (!ask.has(w)) return k.say(ask.size ? `검색어에서 ${josa(w, '을/를')} 뺐습니다.` : '검색어가 없습니다. 낱말을 하나 눌러 보세요.');
+        const tot = DOCS.map(total), b = tot.indexOf(Math.max(...tot)) + 1;
+        k.say(`${josa(w, '은/는')} 여섯 글 가운데 ${df[w]}곳에 나와서 드문 정도가 log(6÷${df[w]}) = <b>${two(idf(w))}</b>입니다. ` + (df[w] >= 5 ? '거의 모든 글에 나오는 낱말은 골라도 점수가 조금만 오릅니다.' : `지금 점수가 가장 높은 글은 ${b}번 글입니다.`));
+      }
+    });
+    k.btn('검색어 모두 지우기', () => { ask.clear(); k.redraw(); k.say('검색어가 없습니다. 낱말을 하나 눌러 보세요.'); });
+    k.say('칸이 진할수록 그 글을 잘 나타내는 낱말입니다. 지금 검색어는 로봇입니다.');
+    k.peek = () => ({ docs: DOCS, ask: [...ask], tot: DOCS.map(total), idf: Object.fromEntries(Object.keys(df).map((w) => [w, idf(w)])) });
+    k.start();
+  };
+
+  // 96 PageRank: 링크를 따라 점수를 나누어 주기를 되풀이한다
+  SIM_MAP[96] = function () {
+    const N = 6, FIRST = '12 13 23 31 43 53 54 64 65'.split(' ');
+    let L, r, d = 0.85, pick = null, n, geo, stop = null;
+    const reset = () => { L = new Set(FIRST); start(); };
+    const start = () => { r = Array(N).fill(1 / N); n = 0; };
+    const outs = (i) => [...L].filter((e) => +e[0] === i + 1).map((e) => +e[1] - 1);
+    // 점수를 한 번 나눈다. 나가는 링크가 없는 페이지는 모두에게 똑같이 나눈다.
+    const pass = () => {
+      const next = Array(N).fill((1 - d) / N);
+      r.forEach((v, i) => { const o = outs(i); if (o.length) o.forEach((j) => { next[j] += d * v / o.length; }); else for (let j = 0; j < N; j++) next[j] += d * v / N; });
+      const gap = Math.max(...next.map((v, i) => Math.abs(v - r[i])));
+      r = next; n++;
+      return gap;
+    };
+    reset();
+    const pct = (v) => (v * 100).toFixed(1) + '%';
+    const first = () => r.indexOf(Math.max(...r)) + 1;
+    const flow = (then) => {
+      if (stop) stop();
+      let wait = 0;
+      stop = k.frames((dt) => { wait += dt; if (wait < 0.12) return true; wait = 0; const g = pass(); k.redraw(); if (g > 5e-5) return true; stop = null; k.say(then()); return false; });
+    };
+    const k = lab({
+      todo: '페이지를 누르고 다른 페이지를 이어서 누르면 링크가 생기거나 없어집니다.',
+      ratio: (W) => (W < 480 ? 0.96 : 0.64),
+      draw(k) {
+        const { C, W, H } = k, R = Math.min(W * 0.36, H / 2 - (k.narrow ? 46 : 58)), cx = W / 2, cy = H / 2, sx = k.narrow ? 1 : 1.5;
+        const at = (i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / N; return [cx + Math.cos(a) * R * sx, cy + Math.sin(a) * R]; };
+        const rad = (i) => 16 + Math.sqrt(r[i]) * (k.narrow ? 42 : 54);
+        geo = { at, rad };
+        [...L].forEach((e) => {
+          const a = +e[0] - 1, b = +e[1] - 1, [x1, y1] = at(a), [x2, y2] = at(b), g = Math.atan2(y2 - y1, x2 - x1), o = L.has(e[1] + e[0]) ? 7 : 0;
+          const ox = -Math.sin(g) * o, oy = Math.cos(g) * o;
+          k.arrow(x1 + Math.cos(g) * rad(a) + ox, y1 + Math.sin(g) * rad(a) + oy, x2 - Math.cos(g) * (rad(b) + 3) + ox, y2 - Math.sin(g) * (rad(b) + 3) + oy, a === pick ? C.red : C.soft, 2 + r[a] * 10 / Math.max(1, outs(a).length), 13);
+        });
+        const top = first() - 1;
+        for (let i = 0; i < N; i++) {
+          const [x, y] = at(i), q = rad(i);
+          k.dot(x, y, q, i === top ? C.red : C.light, { stroke: i === pick ? C.gold : C.ink, 'stroke-width': i === pick ? 6 : 2.5 });
+          k.mark(x, y - 8, i + 1, { size: 18, bold: true, fill: i === top ? C.light : C.ink });
+          k.mark(x, y + 10, pct(r[i]), { size: 13, fill: i === top ? C.light : C.soft });
+        }
+      },
+      tap(x, y) {
+        let b = null, m = 1e9;
+        for (let i = 0; i < N; i++) { const [a, c] = geo.at(i), q = Math.hypot(a - x, c - y); if (q < m) { m = q; b = i; } }
+        if (m > Math.max(34, geo.rad(b) + 6)) { pick = null; return k.redraw(); }
+        if (pick == null) { pick = b; k.redraw(); return k.say(`${b + 1}번에서 나가는 링크를 정합니다. 링크를 걸 페이지를 누르세요.`); }
+        if (pick === b) { pick = null; k.redraw(); return k.say('고르기를 취소했습니다.'); }
+        const e = `${pick + 1}${b + 1}`, add = !L.has(e), from = pick + 1;
+        if (add) L.add(e); else L.delete(e);
+        pick = null; n = 0;
+        flow(() => `${from}번에서 ${b + 1}번으로 가는 링크를 ${add ? '더했습니다' : '없앴습니다'}. 지금 점수가 가장 높은 페이지는 <b>${first()}번</b>, ${pct(r[first() - 1])}입니다.`);
+      }
+    });
+    k.btn('똑같이 나누고 시작', () => { if (stop) stop(); stop = null; start(); k.redraw(); k.say('여섯 페이지가 모두 16.7%에서 시작합니다. 한 번 나누기를 눌러 보세요.'); });
+    k.btn('한 번 나누기', () => { if (stop) stop(); stop = null; const g = pass(); k.redraw(); k.say(`링크를 따라 점수를 ${n}번 나누었습니다. ` + (g < 5e-4 ? '이제 거의 바뀌지 않습니다.' : `가장 많이 바뀐 점수는 ${pct(g)}만큼 바뀌었습니다.`) + ` 여섯 점수를 더하면 늘 ${Math.round(r.reduce((a, b) => a + b, 0) * 100)}%입니다.`); }, true);
+    k.btn('처음 링크로', () => { reset(); pick = null; flow(() => `처음 링크로 돌아왔습니다. 점수가 가장 높은 페이지는 <b>${first()}번</b>입니다.`); });
+    k.range('링크를 따라갈 확률', 0, 0.95, 0.05, d, (v) => { d = v; flow(() => (d ? `링크를 따라갈 확률이 ${Math.round(d * 100)}%일 때 점수가 가장 높은 페이지는 <b>${first()}번</b>, ${pct(r[first() - 1])}입니다.` : '링크를 따라가지 않으면 여섯 페이지의 점수가 모두 같습니다.')); }, (v) => Math.round(v * 100) + '%');
+    for (let i = 0; i < 200; i++) pass();
+    n = 0;
+    k.say(`링크를 많이 받고, 점수가 높은 페이지에서 링크를 받을수록 점수가 높습니다. 지금은 <b>${first()}번</b>이 가장 높습니다.`);
+    k.peek = () => ({ L: [...L], r: [...r], d, n, still: !stop });
+    k.start();
+  };
+
+  // 97 추천: 나와 비슷하게 점수를 준 사람의 점수로 아직 안 본 것의 점수를 어림한다
+  SIM_MAP[97] = function () {
+    const ITEMS = ['우주 탐험', '로봇 친구', '바다 모험', '음악 여행', '숲속 축구', '요리 대회'];
+    const WHO = ['가을', '보라', '단비', '새봄'];
+    const R = [[5, 4, 4, 1, 2, 1], [1, 2, 1, 5, 2, 4], [4, 5, 5, 2, 1, 2], [2, 1, 2, 1, 5, 3]];
+    let me = [5, 4, 0, 1, 0, 0], geo;
+    const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    // 둘 다 점수를 준 것만 놓고, 저마다의 평균을 뺀 다음 방향이 얼마나 같은지 잰다.
+    const alike = (u) => {
+      const c = me.map((v, i) => i).filter((i) => me[i] && u[i]);
+      if (c.length < 2) return 0;
+      const a = mean(c.map((i) => me[i])), b = mean(c.map((i) => u[i]));
+      let t = 0, p = 0, q = 0;
+      c.forEach((i) => { t += (me[i] - a) * (u[i] - b); p += (me[i] - a) ** 2; q += (u[i] - b) ** 2; });
+      return p && q ? t / Math.sqrt(p * q) : 0;
+    };
+    const guess = (i) => {
+      const mine = me.filter(Boolean), s = R.map(alike);
+      let t = 0, w = 0;
+      R.forEach((u, j) => { if (s[j] > 0) { t += s[j] * (u[i] - mean(u)); w += s[j]; } });
+      return mine.length && w ? clamp(mean(mine) + t / w, 1, 5) : null;
+    };
+    const tell = (t = '') => {
+      const g = ITEMS.map((n, i) => [me[i] ? null : guess(i), i]).filter((x) => x[0] != null).sort((a, b) => b[0] - a[0]);
+      const s = R.map(alike), b = s.indexOf(Math.max(...s));
+      if (!g.length) return k.say(t + (me.every(Boolean) ? '모두 점수를 주어서 추천할 것이 없습니다. 칸을 눌러 비워 보세요.' : '나와 비슷한 사람을 찾을 수 없습니다. 점수를 두세 개 더 주어 보세요.'));
+      k.say(`${t}나와 가장 비슷한 사람은 ${WHO[b]}입니다. 비슷한 사람들의 점수로 어림하면 안 본 것 가운데 <b>${ITEMS[g[0][1]]}</b>에 ${g[0][0].toFixed(1)}점을 줄 것 같습니다.`);
+    };
+    const k = lab({
+      todo: '내 줄을 눌러 점수를 1에서 5까지 바꿉니다. 빈칸은 아직 안 본 것입니다.',
+      ratio: (W) => (W < 480 ? 1 : 0.6),
+      draw(k) {
+        const { C, W, H } = k, x0 = k.narrow ? 42 : 66, cw = (W - x0 - (k.narrow ? 50 : 110)) / 6, top = 46, rh = (H - top) / 5.2;
+        geo = { x0, cw, top, rh };
+        const s = R.map(alike), g = ITEMS.map((_, i) => (me[i] ? null : guess(i))), best = Math.max(...g.map((v) => v || 0));
+        ITEMS.forEach((n, i) => n.split(' ').forEach((w, j) => k.mark(x0 + (i + 0.5) * cw, 12 + j * 18, w, { size: 14, fill: C.soft })));
+        k.mark(W - (k.narrow ? 24 : 54), 21, k.narrow ? '비슷' : '나와 비슷한 정도', { size: 13, fill: C.soft });
+        // 내 줄
+        const mh = rh * 1.2;
+        k.text(0, top + mh / 2 + 6, '나', { size: 18, bold: true });
+        ITEMS.forEach((_, i) => {
+          const x = x0 + i * cw, win = g[i] != null && g[i] === best;
+          k.rect(x + 2, top + 2, cw - 4, mh - 8, me[i] ? C.ink : win ? C.red : C.light, { stroke: C.ink, 'stroke-width': 1.5 });
+          if (me[i]) k.mark(x + cw / 2, top + mh / 2 - 2, me[i], { size: 22, bold: true, fill: C.light });
+          else if (g[i] != null) { k.mark(x + cw / 2, top + mh / 2 - 9, g[i].toFixed(1), { size: 17, bold: true, fill: win ? C.light : C.ink }); k.mark(x + cw / 2, top + mh / 2 + 10, '어림', { size: 13, fill: win ? C.light : C.soft }); }
+          else k.mark(x + cw / 2, top + mh / 2 - 2, '?', { size: 18, fill: C.soft });
+        });
+        R.forEach((u, j) => {
+          const y = top + mh + j * rh, a = s[j], bx = x0 + 6 * cw + 8, bw = W - bx;
+          k.text(0, y + rh / 2 + 5, WHO[j], { size: k.narrow ? 14 : 16, bold: a > 0 });
+          u.forEach((v, i) => {
+            const x = x0 + i * cw;
+            k.rect(x + 2, y + 2, cw - 4, rh - 5, C.ink, { 'fill-opacity': me[i] ? (v * 0.06).toFixed(2) : (v * 0.03).toFixed(2) });
+            k.mark(x + cw / 2, y + rh / 2, v, { size: 17, bold: !me[i] && a > 0, fill: a > 0 ? C.ink : C.soft });
+          });
+          k.mark(bx + bw / 2, y + rh / 2 - 9, a.toFixed(2), { size: 15, bold: a > 0, fill: a > 0 ? C.ink : C.soft });
+          k.rect(bx, y + rh / 2 + 4, bw, 8, 'none', { stroke: C.mid });
+          if (a > 0) k.rect(bx, y + rh / 2 + 4, bw * a, 8, C.red);
+        });
+      },
+      tap(x, y) {
+        const i = Math.floor((x - geo.x0) / geo.cw);
+        if (i < 0 || i > 5 || y < geo.top - 6 || y > geo.top + geo.rh * 1.2 + 4) return;
+        me[i] = (me[i] + 1) % 6; k.redraw();
+        tell(me[i] ? `${ITEMS[i]}에 ${me[i]}점을 주었습니다. ` : `${ITEMS[i]}의 점수를 비웠습니다. `);
+      }
+    });
+    k.btn('점수 모두 비우기', () => { me = me.map(() => 0); k.redraw(); tell(); });
+    k.btn('처음 점수로', () => { me = [5, 4, 0, 1, 0, 0]; k.redraw(); tell(); });
+    tell();
+    k.peek = () => ({ me: [...me], R, like: R.map(alike), guess: ITEMS.map((_, i) => guess(i)) });
     k.start();
   };
 })();
