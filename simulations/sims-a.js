@@ -347,7 +347,7 @@
         const { C, W, H, narrow: N } = k, d = digits(), n = d.length, w = Math.min(W / n, N ? 96 : 130), x0 = (W - w * n) / 2, ch = Math.min(H * (N ? 0.27 : 0.36), w * 1.25), y0 = 34; geo = { w, h: ch, x0, y0, n };
         d.forEach((g, i) => {
           const x = x0 + i * w, m = b ** (n - 1 - i); k.mark(x + w / 2, 16, m, { size: N && n > 6 ? 14 : 17, bold: true, fill: g ? C.red : C.soft });
-          k.rect(x + 2, y0, w - 4, ch, g ? C.ink : C.light, { stroke: C.ink, 'stroke-width': 1.5 }); k.mark(x + w / 2, y0 + ch / 2, sign(g), { size: Math.min(ch * 0.66, w * 0.8), bold: true, fill: g ? C.gold : C.mid });
+          k.rect(x + 2, y0, w - 4, ch, g ? C.ink : C.light, { stroke: C.ink, 'stroke-width': 1.5 }); k.mark(x + w / 2, y0 + ch / 2, sign(g), { size: Math.min(ch * 0.66, w * 0.8), bold: true, fill: g ? C.gold : C.dim });
         });
         // 수를 막대 길이로: 자리마다 맡은 만큼
         const y = y0 + ch + (N ? 16 : 24), bh = N ? 30 : 40; let x = 0, c = 0; k.rect(0, y, W, bh, C.light);

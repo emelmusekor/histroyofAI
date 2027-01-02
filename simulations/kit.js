@@ -6,7 +6,7 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const C = {
-    ink: '#241e12', soft: '#5a4f35', line: '#cdbd90', mid: '#a89768', paper: '#e8dcb8', light: '#f6edd0',
+    ink: '#241e12', soft: '#5a4f35', dim: '#6b5f3e', line: '#cdbd90', mid: '#a89768', paper: '#e8dcb8', light: '#f6edd0',
     hole: '#15130f', red: '#a8341a', blue: '#1d5c87', green: '#3b6b32', gold: '#dba733', rose: '#e3a58f', sky: '#9dbfd3'
   };
   let now = null;
@@ -153,7 +153,8 @@
       }, true);
       return { halt, get on() { return !!stop; }, start() { if (!stop) b.click(); } };
     };
-    k.say = (html) => { if (say.innerHTML !== html) say.innerHTML = html; };
+    // '82%' 뒤의 '입니다'가 다음 줄로 혼자 넘어가지 않게 붙인다
+    k.say = (html) => { html = html.replace(/%(<\/b>)?(?=[가-힣])/g, '%$1\u2060'); if (say.innerHTML !== html) say.innerHTML = html; };
     k.todo = (s) => { todo.textContent = s; };
 
     // 크기 맞추기: 태블릿에서는 할 일, 그림, 단추, 설명이 한 화면에 들어오게 한다.

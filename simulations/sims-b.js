@@ -34,7 +34,7 @@
           k.path(`M${x - a},${y}L${x - a * 0.42},${y - h}H${x + a * 0.42}L${x + a},${y}L${x + a * 0.42},${y + h}H${x - a * 0.42}Z`, C.light, 1.5, { fill: on ? C.red : '#7a5b33' });
           k.line(x - a, y, x + a, y, on ? C.rose : C.mid, 1);
         }));
-        d.forEach((x, c) => k.mark(cw * (c + 0.5), end + 12 + (H - end - 12) / 2, x, { size: N ? 22 : 26, bold: true, fill: c === hot ? C.red : val() < 10 ** (4 - c) && c < 4 ? C.mid : C.ink }));
+        d.forEach((x, c) => k.mark(cw * (c + 0.5), end + 12 + (H - end - 12) / 2, x, { size: N ? 22 : 26, bold: true, fill: c === hot ? C.red : val() < 10 ** (4 - c) && c < 4 ? C.dim : C.ink }));
       },
       tap(x, y) {
         if (show) return;
@@ -257,7 +257,7 @@
       draw(k) {
         const { C, W, H, narrow: N } = k, cw = W / 6, x = (c) => c * cw, top = N ? 22 : 26, wh = N ? 46 : 58, low = H - (N ? 44 : 54), dy = top + wh + (N ? 30 : 36), dh = low - dy - (N ? 74 : 84); geo = { cw, dy, dh, low };
         k.text(2, 15, '쌓인 수', { size: 14, bold: true, fill: C.soft }); k.text(W - 2, 15, `구할 것 ${ASK[q][0]} × ${ASK[q][1]}`, { size: 16, bold: true, end: true, fill: C.red });
-        String(acc).padStart(6, '0').split('').forEach((v, c) => { const lead = acc < 10 ** (5 - c) && c < 5; k.rect(x(c) + 3, top, cw - 6, wh, C.hole); k.mark(x(c) + cw / 2, top + wh / 2, v, { size: N ? 30 : 38, bold: true, fill: lead ? '#5f5334' : C.gold }); });
+        String(acc).padStart(6, '0').split('').forEach((v, c) => { const lead = acc < 10 ** (5 - c) && c < 5; k.rect(x(c) + 3, top, cw - 6, wh, C.hole); k.mark(x(c) + cw / 2, top + wh / 2, v, { size: N ? 30 : 38, bold: true, fill: lead ? '#90814f' : C.gold }); });
         // 톱니 길이가 다른 원통 셋
         set.forEach((v, j) => {
           const c = 3 + j - sh + slide, cx = x(c) + 4, w = cw - 8, u = w / 10, px = cx + u * (10 - v); k.line(x(c) + cw / 2, top + wh + 2, x(c) + cw / 2, dy - 4, C.mid, 3);
@@ -318,7 +318,7 @@
       draw(k) {
         const { C, W, H, ctx, narrow: N } = k, n = R(), aw = N ? W : Math.min(W * 0.48, 380), ah = N ? H * 0.56 : H, tab = 26, cw = (aw - tab - 4) / 8, rh = ah / n; geo = { x: tab, cw, rh };
         ctx.clearRect(0, 0, W, H);
-        for (let r = 0; r < n; r++) { const on = r === cur; k.rect(0, r * rh + 2, aw, rh - 5, on ? '#edcf7c' : C.light, { stroke: on ? C.red : C.mid, 'stroke-width': on ? 2.5 : 1 }); k.mark(13, (r + 0.5) * rh, r + 1, { size: 15, bold: true, fill: on ? C.red : C.soft }); if (r) [0.25, 0.75].forEach((f) => k.line(aw * f, r * rh - 4, aw * f, r * rh + 3, C.ink, 2)); for (let c = 0; c < 8; c++) k.dot(tab + (c + 0.5) * cw, (r + 0.5) * rh, Math.min(cw, rh) * 0.3, card[r][c] ? C.hole : 'none', { stroke: card[r][c] ? 'none' : C.mid, 'stroke-width': 1.5 }); }
+        for (let r = 0; r < n; r++) { const on = r === cur; k.rect(0, r * rh + 2, aw, rh - 5, on ? '#edcf7c' : C.light, { stroke: on ? C.red : C.mid, 'stroke-width': on ? 2.5 : 1 }); k.mark(13, (r + 0.5) * rh, r + 1, { size: 15, bold: true, fill: on ? C.ink : C.soft }); if (r) [0.25, 0.75].forEach((f) => k.line(aw * f, r * rh - 4, aw * f, r * rh + 3, C.ink, 2)); for (let c = 0; c < 8; c++) k.dot(tab + (c + 0.5) * cw, (r + 0.5) * rh, Math.min(cw, rh) * 0.3, card[r][c] ? C.hole : 'none', { stroke: card[r][c] ? 'none' : C.mid, 'stroke-width': 1.5 }); }
         // 천
         const x0 = N ? 0 : aw + 22, y0 = N ? ah + 30 : 34, w = W - x0, h = H - y0, rep = N ? 4 : 3, s = w / (8 * rep), rows = Math.floor(h / s); ctx.fillStyle = C.blue; ctx.fillRect(x0, y0, w, rows * s);
         for (let i = 0; i < rows; i++) { const row = cloth[cloth.length - 1 - i]; if (!row) continue; const y = y0 + i * s; for (let c = 0; c < 8 * rep; c++) { const x = x0 + c * s, up = row[c % 8]; ctx.fillStyle = up ? C.gold : '#2b6d9c'; if (up) ctx.fillRect(x + s * 0.1, y - s * 0.02, s * 0.8, s * 1.04); else ctx.fillRect(x - s * 0.02, y + s * 0.12, s * 1.04, s * 0.76); ctx.fillStyle = up ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.14)'; if (up) ctx.fillRect(x + s * 0.24, y, s * 0.16, s); else ctx.fillRect(x, y + s * 0.26, s, s * 0.14); } }
@@ -355,7 +355,7 @@
         const { C, W, H, narrow: N } = k, n = now.length, gap = N ? 20 : 44, bw = Math.min((W - gap * (n - 1)) / n, 170), h = N ? 54 : 74, y0 = 24, tw = bw * n + gap * (n - 1), x0 = (W - tw) / 2; geo = { x0, bw, gap, y0, h };
         now.forEach((v, i) => {
           const bx = x0 + i * (bw + gap), hot = flash === 0 && i < n - 1, D = String(v).padStart(4, '0').split(''); k.text(bx + bw / 2, 16, LAB[i], { size: N && n > 3 ? 13 : 15, bold: true, mid: true, fill: hot ? C.red : C.soft });
-          D.forEach((c, j) => { const cw = bw / 4, lead = v < 10 ** (3 - j) && j < 3; k.rect(bx + j * cw + 1, y0, cw - 2, h, C.hole); k.mark(bx + (j + 0.5) * cw, y0 + h / 2, c, { size: Math.min(h * 0.6, cw * 1.15), bold: true, fill: lead ? '#5f5334' : hot ? '#ff9d86' : C.gold }); });
+          D.forEach((c, j) => { const cw = bw / 4, lead = v < 10 ** (3 - j) && j < 3; k.rect(bx + j * cw + 1, y0, cw - 2, h, C.hole); k.mark(bx + (j + 0.5) * cw, y0 + h / 2, c, { size: Math.min(h * 0.6, cw * 1.15), bold: true, fill: lead ? '#90814f' : hot ? '#ff9d86' : C.gold }); });
           if (i) { const ax = bx - gap / 2; k.text(ax, y0 + h / 2 - 4, '+', { size: N ? 17 : 22, bold: true, mid: true, fill: C.red }); k.arrow(bx - 2, y0 + h / 2 + 10, bx - gap + 3, y0 + h / 2 + 10, C.red, 2.5, N ? 7 : 10); }
         });
         // 나온 표
@@ -418,7 +418,7 @@
         // 카드
         k.text(0, cy - 9, '차례를 적은 카드', { size: 14, fill: C.soft });
         cards.forEach((c, i) => {
-          const [x, y, w, h] = card(i), on = i === pc, u = h * (N ? 0.44 : 0.43), lo = h * 0.78; k.path(`M${x + 12},${y}H${x + w}V${y + h}H${x}V${y + 12}Z`, on ? C.red : C.mid, on ? 2.5 : 1.5, { fill: on ? '#efd27a' : C.light }); k.mark(x + nw / 2 + 2, y + h * 0.5, i + 1, { size: 16, bold: true, fill: on ? C.red : C.soft });
+          const [x, y, w, h] = card(i), on = i === pc, u = h * (N ? 0.44 : 0.43), lo = h * 0.78; k.path(`M${x + 12},${y}H${x + w}V${y + h}H${x}V${y + 12}Z`, on ? C.red : C.mid, on ? 2.5 : 1.5, { fill: on ? '#efd27a' : C.light }); k.mark(x + nw / 2 + 2, y + h * 0.5, i + 1, { size: 16, bold: true, fill: on ? C.ink : C.soft });
           c.forEach((v, j) => { const list = j === 1 ? OPS : NAME, at = j === 1 ? OPS.indexOf(v) : v, cx = fx[j]; k.text(cx, y + u, list[at], { size: N ? 20 : 24, bold: true, mid: true, fill: j === 1 ? C.red : C.ink }); list.forEach((_, m) => k.dot(cx + (m - (list.length - 1) / 2) * 13, y + lo, 4.4, m === at ? C.hole : 'none', { stroke: m === at ? C.hole : C.mid, 'stroke-width': 1.3 })); });
           k.arrow(nw + fw * 3 + 2, y + h * 0.38, nw + fw * 3 + ag - 2, y + h * 0.38, C.soft, 2, 9);
         });
@@ -468,7 +468,7 @@
         k.path(`M18,0H${cw}V${ch}H0V18Z`, C.mid, 1.5, { fill: C.light });
         GRP.forEach(([name, list], g) => {
           const y = (g + 0.5) * ch / 3; if (g) k.line(10, g * ch / 3, cw - 10, g * ch / 3, C.line, 1); k.text(N ? 8 : 14, y + 5, name, { size: 15, bold: true });
-          list.forEach((s, v) => { const x = x0 + sp * (g ? v * 2 + 1 : v + 0.5), w = want[g] === v, punched = now && now[g] === v; k.text(x, y - (N ? 15 : 19), s, { size: N ? 13 : 15, mid: true, bold: w, fill: w ? C.red : C.ink }); if (w) k.dot(x, y + 2, N ? 14 : 17, punched ? '#f0b9a6' : 'none', { stroke: C.red, 'stroke-width': 3 }); k.dot(x, y + 2, N ? 8 : 10, punched ? C.hole : 'none', { stroke: punched ? C.hole : C.mid, 'stroke-width': 1.5 }); k.text(x, y + (N ? 29 : 36), cnt[g][v], { size: N ? 13 : 14, mid: true, bold: true, fill: cnt[g][v] ? C.blue : C.mid }); });
+          list.forEach((s, v) => { const x = x0 + sp * (g ? v * 2 + 1 : v + 0.5), w = want[g] === v, punched = now && now[g] === v; k.text(x, y - (N ? 15 : 19), s, { size: N ? 13 : 15, mid: true, bold: w, fill: w ? C.red : C.ink }); if (w) k.dot(x, y + 2, N ? 14 : 17, punched ? '#f0b9a6' : 'none', { stroke: C.red, 'stroke-width': 3 }); k.dot(x, y + 2, N ? 8 : 10, punched ? C.hole : 'none', { stroke: punched ? C.hole : C.mid, 'stroke-width': 1.5 }); k.text(x, y + (N ? 29 : 36), cnt[g][v], { size: N ? 13 : 14, mid: true, bold: true, fill: cnt[g][v] ? C.blue : C.dim }); });
         });
         // 계수기
         const R = N ? 40 : Math.min((W - cw) / 2 - 16, ch / 2 - 36), cx = N ? 52 : cw + (W - cw) / 2 + 8, cy = N ? ch + 54 : ch / 2 + 5, a = (v) => v / 50 * Math.PI * 2 - Math.PI / 2, p = (v, q) => [cx + Math.cos(a(v)) * q, cy + Math.sin(a(v)) * q];

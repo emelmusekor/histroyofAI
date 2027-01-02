@@ -22,7 +22,7 @@ button, input { font: inherit; color: inherit; }
 .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 2px; min-height: 56px; padding: 0 16px; background: var(--night); border-bottom: 1px solid var(--rule); }
 .bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; color: var(--dim); font-size: 15px; }
 .bar a:hover { color: var(--cream); }
-.bar .home { color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; white-space: nowrap; }
+.bar .home { flex: none; color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; white-space: nowrap; }
 .bar .where { min-width: 0; }
 .bar .where span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar .turn { margin-left: auto; display: flex; flex: none; }
@@ -65,12 +65,12 @@ button, input { font: inherit; color: inherit; }
 .board th { text-align: left; font-size: 14px; color: var(--ink2); font-weight: 400; }
 .board th, .board td { height: 28px; padding: 0 6px; border-top: 1px solid var(--crease); }
 .board .hit td { background: var(--card2); font-weight: 700; }
-.board .off td { color: #8b7d57; }
+.board .off td { color: #6b5f3e; }
 .board .sql { margin-bottom: 10px; padding: 10px 14px; background: var(--ink); color: #d8ccaa; font: 400 15px/1.5 Consolas, Menlo, 'D2Coding', monospace; white-space: pre-wrap; }
 .board .sql b { color: var(--gold); }
 .facts2 { display: flex; flex-wrap: wrap; gap: 6px; }
 .facts2 .sim-btn { padding: 0 12px; }
-.rules { list-style: none; margin: 12px 0 0; padding: 0; font-size: 15px; line-height: 1.35; color: #75683f; }
+.rules { list-style: none; margin: 12px 0 0; padding: 0; font-size: 15px; line-height: 1.35; color: #675b36; }
 .rules li { display: flex; gap: 8px; align-items: center; min-height: 29px; padding: 2px 8px; border-top: 1px solid var(--crease); }
 .rules li.hot { background: var(--card2); box-shadow: inset 0 0 0 2px var(--red, #a8341a); }
 .rules i { flex: 0 0 16px; font-style: normal; font-size: 13px; }
@@ -162,7 +162,7 @@ button, input { font: inherit; color: inherit; }
   .bar { padding: 0 6px; }
   .bar .home { font-size: 15px; }
   .bar a { padding: 0 8px; }
-  .bar .where span { display: none; }
+  .bar .where { min-width: 44px; font-size: 14px; }
   .bar .turn a { padding: 0 10px; }
   .near a, .near .here { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
   .near .d { grid-column: 1; }

@@ -392,7 +392,7 @@
       todo: '낱말을 눌러 검색어로 고르면, 여섯 글의 점수가 바뀝니다.',
       ratio: (W) => (W < 480 ? 1.02 : 0.62),
       draw(k) {
-        const { C, W, H } = k, rh = H / N, x0 = k.narrow ? 0 : 26, ww = k.narrow ? W / 6 : (W * 0.68 - x0) / 6, ch = k.narrow ? rh - 16 : Math.min(rh - 12, 70);
+        const { C, W, H } = k, rh = H / N, x0 = k.narrow ? 0 : 26, ww = k.narrow ? W / 6 : (W * 0.68 - x0) / 6, ch = k.narrow ? rh - 20 : Math.min(rh - 12, 70);
         const tot = DOCS.map(total), best = Math.max(...tot), max = Math.max(best, 0.3);
         geo = { rh, x0, ww };
         DOCS.forEach((d, i) => {
@@ -404,7 +404,7 @@
             k.mark(x + ww / 2, y + ch / 2, w, { size: k.narrow ? 14 : 16, bold: on, fill: s > 0.45 ? C.light : C.ink });
           });
           // 검색 점수
-          if (k.narrow) { const v = tot[i] / max * (W - 64); k.text(3, y + ch + 11, i + 1, { size: 13, bold: win, fill: win ? C.red : C.soft }); k.rect(16, y + ch + 3, v, 7, win ? C.red : C.soft); if (ask.size) k.text(v + 22, y + ch + 11, two(tot[i]), { size: 13, bold: win }); }
+          if (k.narrow) { const v = tot[i] / max * (W - 64); k.text(3, y + ch + 15, i + 1, { size: 13, bold: win, fill: win ? C.red : C.soft }); k.rect(16, y + ch + 6, v, 8, win ? C.red : C.soft); if (ask.size) k.text(v + 22, y + ch + 15, two(tot[i]), { size: 13, bold: win }); }
           else { const bx = W * 0.68 + 14, bw = W - bx - 44, v = tot[i] / max * bw; k.rect(bx, y + ch / 2 - 9, v, 18, win ? C.red : C.soft); if (ask.size) k.text(bx + v + 6, y + ch / 2 + 5, two(tot[i]), { size: 15, bold: win }); }
         });
       },
@@ -544,7 +544,7 @@
           u.forEach((v, i) => {
             const x = x0 + i * cw;
             k.rect(x + 2, y + 2, cw - 4, rh - 5, C.ink, { 'fill-opacity': me[i] ? (v * 0.06).toFixed(2) : (v * 0.03).toFixed(2) });
-            k.mark(x + cw / 2, y + rh / 2, v, { size: 17, bold: !me[i] && a > 0, fill: a > 0 ? C.ink : C.soft });
+            k.mark(x + cw / 2, y + rh / 2, v, { size: 17, bold: !me[i] && a > 0 });
           });
           k.mark(bx + bw / 2, y + rh / 2 - 9, a.toFixed(2), { size: 15, bold: a > 0, fill: a > 0 ? C.ink : C.soft });
           k.rect(bx, y + rh / 2 + 4, bw, 8, 'none', { stroke: C.mid });

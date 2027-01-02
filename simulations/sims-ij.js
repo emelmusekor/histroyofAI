@@ -122,7 +122,7 @@
         const a = s.px(v), b = s.py(line(v));
         k.line(a, s.B, a, b, C.blue, 2, { 'stroke-dasharray': '3 5' }); k.line(s.L, b, a, b, C.blue, 2, { 'stroke-dasharray': '3 5' });
         k.dot(a, b, 7, C.blue, { stroke: C.light, 'stroke-width': 2 });
-        k.text(a + 12, b + 22, `${line(v).toFixed(1)}m`, { size: 16, bold: true, fill: C.blue, 'paint-order': 'stroke', stroke: C.paper, 'stroke-width': 5 });
+        k.text(a + (v > 34 ? -9 : 9), s.B - 8, `${line(v).toFixed(1)}m`, { size: 16, bold: true, end: v > 34, fill: C.blue, 'paint-order': 'stroke', stroke: C.paper, 'stroke-width': 5 });
         // 지금 오차와 가장 작은 오차
         const w = (s.R - s.L) * 0.4, top = Math.max(least * 3, sse(line)), x0 = s.L + 10;
         [['내 선', sse(line), C.red], ['가장 작은 값', least, C.ink]].forEach(([t, e, c], i) => { const yy = s.T + 10 + i * 36; k.text(x0, yy + 13, `${t} ${num(e)}`, { size: 14, bold: true, fill: c }); k.rect(x0, yy + 18, w * e / top, 9, c); });
@@ -249,13 +249,13 @@
       todo: '큰 원을 끌거나 한 걸음을 눌러 봅니다. 점은 늘 가장 가까운 원의 묶음에 들어갑니다.',
       ratio: (W) => (W < 480 ? 0.92 : 0.7),
       draw(k) {
-        const { C, W, H } = k, INK = [C.red, C.blue, C.green, '#9a6a00', C.ink], X = (p) => p[0] / 10 * W, Y = (p) => p[1] / 10 * H;
+        const { C, W, H } = k, INK = [C.red, C.blue, C.green, '#865b00', C.ink], X = (p) => p[0] / 10 * W, Y = (p) => p[1] / 10 * H;
         geo = { X, Y };
         k.rect(0, 0, W, H, C.light);
         pts.forEach((p, i) => k.line(X(p), Y(p), X(mid[own[i]]), Y(mid[own[i]]), INK[own[i]], 1.5, { opacity: 0.35 }));
         trail.forEach((t, i) => { if (t.length > 1) k.path('M' + t.map((m) => X(m) + ',' + Y(m)).join('L'), INK[i], 4, { 'stroke-dasharray': '1 9' }); });
         pts.forEach((p, i) => k.dot(X(p), Y(p), 6.5, INK[own[i]], { stroke: C.light, 'stroke-width': 1.5 }));
-        mid.forEach((m, i) => { k.dot(X(m), Y(m), 19, INK[i], { stroke: C.light, 'stroke-width': 4 }); k.mark(X(m), Y(m), own.filter((o) => o === i).length, { size: 16, bold: true, fill: C.light }); });
+        mid.forEach((m, i) => { k.dot(X(m), Y(m), 19, INK[i], { stroke: C.light, 'stroke-width': 4 }); k.mark(X(m), Y(m), own.filter((o) => o === i).length, { size: 17, bold: true, fill: C.light }); });
       },
       down(x, y) { const d = mid.map((m) => Math.hypot(geo.X(m) - x, geo.Y(m) - y)), i = d.indexOf(Math.min(...d)); held = d[i] < 34 ? i : null; if (held != null) play.halt(); },
       move(x, y) {
@@ -549,8 +549,8 @@
         const top = Math.max(1, ...f.map(Math.abs), ...Array.from({ length: M * M }, (_, i) => Math.abs(val([Math.floor(i / M), i % M]))));
         for (let i = 0; i < M * M; i++) {
           const y = Math.floor(i / M), x = i % M, v = val([y, x]), t = Math.abs(v) / top, show = i < upto;
-          k.rect(rx + x * e, ry + y * e, e, e, show && v ? mix(C.light, v > 0 ? C.red : C.blue, 0.15 + t * 0.85) : C.light, { stroke: C.line });
-          if (show && v) k.mark(rx + (x + 0.5) * e, ry + (y + 0.5) * e, num(v), { size: 13, fill: t > 0.45 ? C.light : C.ink });
+          k.rect(rx + x * e, ry + y * e, e, e, show && v ? mix(C.light, v > 0 ? C.red : C.blue, 0.15 + t * 0.5) : C.light, { stroke: C.line });
+          if (show && v) k.mark(rx + (x + 0.5) * e, ry + (y + 0.5) * e, num(v), { size: 13, fill: C.hole });
         }
         const [sy, x] = sel, p = patch(sel);
         k.rect(x * c, 24 + sy * c, c * 3, c * 3, 'none', { stroke: C.gold, 'stroke-width': 5 }); k.rect(rx + x * e, ry + sy * e, e, e, 'none', { stroke: C.gold, 'stroke-width': 4 });

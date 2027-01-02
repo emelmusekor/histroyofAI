@@ -269,7 +269,7 @@
           const y = road + i * (bh + 30);
           k.text(bx, y + 16, t, { size: 14, fill: C.soft });
           k.rect(bx, y + 24, side, bh - 4, C.light, { stroke: C.ink, 'stroke-width': 2 });
-          k.mark(bx + side / 2, y + 22 + bh / 2, v, { size: v === '빈칸' ? 15 : k.narrow ? 24 : 32, bold: v !== '빈칸', fill: v === '빈칸' ? C.mid : C.ink });
+          k.mark(bx + side / 2, y + 22 + bh / 2, v, { size: v === '빈칸' ? 15 : k.narrow ? 24 : 32, bold: v !== '빈칸', fill: v === '빈칸' ? C.dim : C.ink });
         });
       },
       down(x, y) { if (y > geo.road) return false; this.move(x); },

@@ -157,7 +157,7 @@
       todo: "빨간 화살표 '그것은'의 끝을 끌어 봅니다. 어느 낱말을 얼마나 볼지가 바로 달라집니다.",
       ratio: (W) => (W < 480 ? 1.16 : 0.7), tall: 0.78,
       draw(k) {
-        const { C, W, H, narrow: N } = k, INK = [C.blue, C.green, '#8a5f00', C.soft], { s, w, out } = calc(), top = N ? 62 : 46;
+        const { C, W, H, narrow: N } = k, INK = [C.blue, C.green, '#7d5500', C.soft], { s, w, out } = calc(), top = N ? 62 : 46;
         // 문장: 비율만큼 진하게 칠한다
         let x = 0;
         WORD.forEach((t, i) => { const tw = t.length * 17 + 12; k.rect(x, 2, tw, 28, mix(C.paper, C.gold, Math.min(1, w[i] * 1.3))); k.mark(x + tw / 2, 16, t + (i === 3 ? '.' : ''), { size: 17, bold: true }); x += tw + 2; });
@@ -384,7 +384,7 @@
         for (let c = 0; c < X * Y; c++) {
           const [x, y] = mid(c), a = s / 2 - 1;
           if (wall.has(c)) { k.rect(x - a, y - a, a * 2, a * 2, C.ink); continue; }
-          if (pit.has(c)) { k.rect(x - a, y - a, a * 2, a * 2, C.light); k.dot(x, y, a * 0.72, C.hole); k.mark(x, y, '구덩이', { size: 13, fill: C.light }); continue; }
+          if (pit.has(c)) { k.rect(x - a, y - a, a * 2, a * 2, C.light); k.dot(x, y, Math.max(a * 0.72, Math.min(a * 0.94, 21)), C.hole); k.mark(x, y, '구덩이', { size: 13, fill: C.light }); continue; }
           if (c === G) { k.rect(x - a, y - a, a * 2, a * 2, C.red); k.mark(x, y, '도착', { size: 15, bold: true, fill: C.light }); continue; }
           MOVE.forEach(([p, q], d) => { const v = Q[c][d], i = Math.min(1, Math.abs(v) / 90) ** 0.7; k.path(`M${x},${y}L${x + (p - q) * a},${y + (q - p) * a}L${x + (p + q) * a},${y + (q + p) * a}Z`, C.paper, 1, { fill: mix(C.light, v > 0 ? C.green : C.red, i * (v > 0 ? 0.85 : 0.7)) }); });
           if (best(c).length < 4) { const [p, q] = MOVE[best(c)[0]]; k.arrow(x - p * s * 0.2, y - q * s * 0.2, x + p * s * 0.27, y + q * s * 0.27, C.ink, 2.5, 10); }
@@ -492,7 +492,7 @@
         const bw = N ? (W - 44) / 3 : side - 42, x0 = N ? 0 : W - bw - 20, doing = log.length && !over ? log[0][0] : -1;
         ['계획', '실행', '관찰'].forEach((t, i) => {
           const x = N ? i * (bw + 22) : x0, y = N ? 0 : i * 62, on = i === doing, off = i === 2 && !watch;
-          k.rect(x, y, bw, N ? 32 : 40, on ? C.ink : 'none', { stroke: off ? C.line : C.ink, 'stroke-width': 2 }); k.mark(x + bw / 2, y + (N ? 16 : 20), t, { size: 16, bold: true, fill: on ? C.gold : off ? C.mid : C.ink });
+          k.rect(x, y, bw, N ? 32 : 40, on ? C.ink : 'none', { stroke: off ? C.line : C.ink, 'stroke-width': 2 }); k.mark(x + bw / 2, y + (N ? 16 : 20), t, { size: 16, bold: true, fill: on ? C.gold : off ? C.dim : C.ink });
           if (i < 2 && !(i === 1 && !watch)) { if (N) k.arrow(x + bw + 2, 16, x + bw + 20, 16, C.ink, 2, 9); else k.arrow(x + bw / 2, y + 42, x + bw / 2, y + 60, C.ink, 2, 9); }
         });
         if (!N && watch) { k.path(`M${x0 + bw + 2},144H${W - 4}V20H${x0 + bw + 10}`, C.ink, 2); k.arrow(x0 + bw + 14, 20, x0 + bw + 2, 20, C.ink, 2, 9); }
