@@ -35,7 +35,7 @@ window.simColor = function (name) {
 
 // 기술 하나를 열 때 공통 도구와 그 번호가 든 파일만 부른다.
 (function () {
-  const V = '0102d', got = {};
+  const V = '0102e', got = {};
   const load = (name) => got[name] || (got[name] = new Promise((ok, no) => {
     const s = document.createElement('script');
     s.src = `simulations/${name}.js?v=${V}`;
