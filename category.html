@@ -7,7 +7,7 @@
 <meta name="description" content="인공지능으로 이어지는 기술을 갈래별로 모아 시대순으로 보여 줍니다.">
 <title>갈래 · History of AI</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=0103b">
+<link rel="stylesheet" href="style.css?v=0103c">
 </head>
 <body>
 <nav class="bar" aria-label="이동">
@@ -20,9 +20,10 @@
   <div id="rows"></div>
 </main>
 
-<script src="data.js?v=0103b"></script>
-<script src="common.js?v=0103b"></script>
-<script src="simulations/loader.js?v=0103b"></script>
+<script src="data.js?v=0103c"></script>
+<script src="easy.js?v=0103c"></script>
+<script src="common.js?v=0103c"></script>
+<script src="simulations/loader.js?v=0103c"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -41,7 +42,7 @@ function show() {
   mates.forEach((n) => {
     const e = eraIndex(n);
     if (e !== era) { html += (era < 0 ? '' : '</ul>') + `<h2 class="era">${ERAS[e].name}</h2><ul>`; era = e; }
-    html += `<li><a href="node.html#${n['번호']}">${SIM_WHITELIST.has(n['번호']) ? '<i class="hole"></i>' : '<i></i>'}<b>${esc(n['기술 노드'])}</b><span class="d">${esc(n['모델·학습/원리'])}</span></a></li>`;
+    html += `<li><a href="node.html#${n['번호']}">${SIM_WHITELIST.has(n['번호']) ? '<i class="hole"></i>' : '<i></i>'}<b>${esc(n['기술 노드'])}</b><span class="d">${esc(firstLine(textOf(n)['뜻']))}</span></a></li>`;
   });
   $('rows').innerHTML = html + '</ul>';
 }

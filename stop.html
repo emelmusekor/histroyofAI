@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="앞에 장애물이 있으면 멈추는 일을 선사 시대부터 오늘날까지의 기술로 한다면 어떻게 할지 비교합니다.">
+<title>장애물 앞에서 멈추기 · History of AI</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=0103c">
+</head>
+<body>
+<nav class="bar" aria-label="이동"><a class="home" href="index.html">History of AI</a></nav>
+<main class="list stop">
+  <h1>장애물 앞에서 멈추기</h1>
+  <p class="lead">로봇이 길을 가다가 앞에 장애물이 있으면 멈춰야 합니다. 시대마다 있던 기술을 이 일에 쓴다면 무엇을 할 수 있는지 한 줄씩 적었습니다. 로봇을 바로 멈추게 하지 못하는 기술은 어떤 도움을 줄 수 있는지 적었습니다.</p>
+  <div id="rows"></div>
+</main>
+
+<script src="data.js?v=0103c"></script>
+<script src="easy.js?v=0103c"></script>
+<script src="common.js?v=0103c"></script>
+<script>
+const esc = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+document.getElementById('rows').innerHTML = ERAS.map((era, i) => `<section><h2 class="era">${era.name}</h2><ul>` +
+  NODES.filter((n) => eraIndex(n) === i).map((n) => `<li id="n${n['번호']}"><a href="node.html#${n['번호']}"><b>${esc(n['기술 노드'])}</b><span class="d">${esc(textOf(n)['멈추기'])}</span></a></li>`).join('') + '</ul></section>').join('');
+// 기술 화면에서 넘어오면 그 기술이 있는 줄을 보여 준다.
+const from = document.getElementById('n' + location.hash.slice(1));
+if (from) { from.firstElementChild.classList.add('on'); from.scrollIntoView({ block: 'center' }); }
+</script>
+</body>
+</html>

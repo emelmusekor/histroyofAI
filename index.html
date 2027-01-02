@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://emelmusekor.github.io/histroyofAI/">
 <title>History of Artificial Intelligence</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=0103b">
+<link rel="stylesheet" href="style.css?v=0103c">
 <style>
 .top { display: grid; grid-template-columns: minmax(0, 1fr) 372px; grid-template-rows: auto 1fr; column-gap: 40px; max-width: 1240px; margin: 0 auto; padding: 0 28px 72px; }
 .intro { padding: 44px 0 30px; }
@@ -21,6 +21,7 @@
 .intro p b { color: var(--cream); }
 .intro .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 22px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; border-radius: 3px; }
 .intro .go:hover { background: var(--card2); }
+.intro .ask a { color: var(--gold); }
 
 /* 천공카드: 한 줄이 한 갈래, 구멍 하나가 기술 하나. 뚫린 구멍은 만져 볼 수 있는 기술이다. */
 .deck { grid-column: 2; grid-row: 1 / span 2; padding-top: 16px; }
@@ -54,7 +55,7 @@
 .years.some li a, .years.some h3 { opacity: .5; }
 .years.some li a.hit, .years.some h3.hit { opacity: 1; }
 .years.some li a.hit { color: var(--cream); }
-.years .none { color: var(--dim); padding: 14px 0; }
+.years .none { color: var(--gold); padding: 0 0 14px; }
 @media (pointer: fine) { .years li a { min-height: 36px; } .years h3 { padding-top: 6px; } }
 
 @media (max-width: 899px) {
@@ -87,6 +88,7 @@
     <p class="sub">인공지능, 더 정확히는 기계 지능의 역사</p>
     <p id="count"></p>
     <a class="go" id="go" href="#">아무거나 하나 만져 보기</a>
+    <p class="ask">기술마다 <a href="stop.html">로봇이 장애물 앞에서 멈추는 일</a>에 쓴다면 어떻게 할지도 적었습니다. 같은 일을 시대마다 어떻게 풀었는지 비교해 볼 수 있습니다.</p>
   </header>
   <aside class="deck" aria-label="갈래 고르기">
     <div class="card">
@@ -97,14 +99,14 @@
   </aside>
   <section class="years" id="years">
     <div class="find"><h2>시대순으로 보기</h2><input type="search" id="q" placeholder="기술 이름 찾기" aria-label="기술 이름 찾기"></div>
+    <p class="none" id="none" role="status" hidden></p>
     <div id="table"></div>
-    <p class="none" id="none" hidden>그런 이름의 기술은 없습니다.</p>
   </section>
 </main>
 
-<script src="data.js?v=0103b"></script>
-<script src="common.js?v=0103b"></script>
-<script src="simulations/loader.js?v=0103b"></script>
+<script src="data.js?v=0103c"></script>
+<script src="common.js?v=0103c"></script>
+<script src="simulations/loader.js?v=0103c"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const live = (n) => SIM_WHITELIST.has(n['번호']);
@@ -142,6 +144,7 @@ function light(move) {
   $('table').querySelectorAll('section').forEach((s) => s.firstElementChild.classList.toggle('hit', !!s.querySelector('a.hit')));
   $('cats').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === letter)));
   $('none').hidden = !q || hits.length > 0;
+  $('none').textContent = $('none').hidden ? '' : `'${$('q').value.trim()}'라는 말이 들어간 이름은 없습니다. 더 짧게 적어 보세요.`;
   $('info').innerHTML = letter
     ? `<span>${letter} ${catName(letter)} ${hits.length}가지</span><a href="category.html#${letter}">설명과 함께 보기</a>`
     : innerWidth < 900 ? '<span>갈래를 누르면 아래 표에서 그 갈래만 밝아집니다.</span>' : '<span>까만 구멍은 만져 볼 수 있는 기술입니다.</span>';

@@ -7,7 +7,7 @@
 <meta name="description" content="인공지능으로 이어지는 기술 하나하나의 시대와 원리를 읽고, 그 자리에서 직접 만져 봅니다.">
 <title>기술 · History of AI</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=0103b">
+<link rel="stylesheet" href="style.css?v=0103c">
 </head>
 <body>
 <nav class="bar" aria-label="이동">
@@ -25,12 +25,14 @@
   <section class="facts" id="facts"></section>
 </main>
 
-<script src="data.js?v=0103b"></script>
-<script src="common.js?v=0103b"></script>
-<script src="simulations/loader.js?v=0103b"></script>
+<script src="data.js?v=0103c"></script>
+<script src="easy.js?v=0103c"></script>
+<script src="common.js?v=0103c"></script>
+<script src="simulations/loader.js?v=0103c"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const STOP = '장애물 앞에서 멈추는 일에 쓴다면';
 let open = 0;
 
 function show() {
@@ -48,19 +50,17 @@ function show() {
   turn($('prev'), NODES[i - 1], '이전 기술');
   turn($('next'), NODES[i + 1], '다음 기술');
 
-  $('head').innerHTML = `<p class="when">${esc(n['대략적 시기'])}</p><h1>${esc(n['기술 노드'])}</h1><p class="lead">${esc(n['모델·학습/원리'])}</p>`;
-  const steps = String(n['처리 절차'] || '').split('→').map((s) => s.trim()).filter(Boolean);
-  const rows = [
-    ['쓰는 도구', esc(n['하드웨어/매체'])], ['다루는 것', esc(n['표상·데이터'])], ['하는 일', esc(n['대표 알고리즘·처리 방식'])],
-    ['차례', steps.length ? '<ol>' + steps.map((s) => `<li>${esc(s)}</li>`).join('') + '</ol>' : ''],
-    ['장애물 앞에서 멈추는 문제에 쓰면', esc(n['과제 처리'])], ['쓰인 곳', esc(n['적용·영향'])], ['인공지능과 이어지는 점', esc(n['AI 관련성/다음 연결'])]
-  ];
+  const t = textOf(n), can = SIM_WHITELIST.has(id);
+  $('head').innerHTML = `<p class="when">${esc(whenOf(n))}</p><h1>${esc(n['기술 노드'])}</h1><p class="lead">${esc(t['뜻'])}</p>`;
+  const rows = [['쓰인 곳', esc(t['쓰인 곳'])], ['인공지능과 이어지는 점', esc(t['이어지는 점'])], ['쓰는 도구', esc(t['도구'])], ['다루는 것', esc(t['다루는 것'])]];
+  // 실험이 있으면 차례와 멈추기 글을 옆에 두고, 없으면 실험 자리에 크게 놓는다.
+  if (can) rows.unshift(['차례', '<ol>' + t['차례'].map((s) => `<li>${esc(s)}</li>`).join('') + '</ol>'], [STOP, esc(t['멈추기']) + ` <a href="stop.html#${id}">다른 기술과 비교하기</a>`]);
   $('facts').innerHTML = '<dl>' + rows.filter((r) => r[1]).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('') + '</dl>';
 
   const more = SIM_MORE[id];
   $('more').innerHTML = more ? '<span style="align-self:center">AI 학습 실험실에서 더 해 보기</span>' + more.map(([slug, t]) => `<a href="${SIM_MORE_URL}${slug}/">${t}</a>`).join('') : '';
 
-  if (!SIM_WHITELIST.has(id)) return near(n);
+  if (!can) return near(n);
   $('simContainer').replaceChildren();
   loadSim(id).then((run) => { if (open === id) run(); }).catch(() => { if (open === id) near(n); });
 }
@@ -70,18 +70,21 @@ function turn(a, n, label) {
   if (n) { a.href = '#' + n['번호']; a.title = nameOf(n); a.setAttribute('aria-label', `${label} ${nameOf(n)}`); }
 }
 
-// 실험이 없는 기술: 같은 갈래에서 바로 앞과 뒤에 나온 기술, 그리고 만져 볼 수 있는 것
+// 실험이 없는 기술: 하는 차례, 장애물 문제, 같은 갈래에서 바로 앞과 뒤에 나온 기술
 function near(n) {
   const letter = letterOf(n);
   const mates = NODES.filter((m) => letterOf(m) === letter).sort(byTime);
   const at = mates.indexOf(n);
   const item = (m) => {
-    const inside = `<span class="t">${esc(m['대략적 시기'])}</span><b>${esc(m['기술 노드'])}</b><span class="d">${esc(m['모델·학습/원리'])}</span>`;
-    return m === n ? `<li><div class="here" aria-current="true">${inside}</div></li>` : `<li><a href="#${m['번호']}">${inside}</a></li>`;
+    const inside = `<span class="t">${esc(whenOf(m))}</span><b>${esc(m['기술 노드'])}</b><span class="d">${esc(firstLine(textOf(m)['뜻']))}</span>`;
+    return `<li><a href="#${m['번호']}">${inside}</a></li>`;
   };
   const live = mates.filter((m) => SIM_WHITELIST.has(m['번호']));
-  $('simContainer').innerHTML = `<p class="todo">${catName(letter)} 갈래에서 앞뒤로 나온 기술</p>
-    <ol class="near">${mates.slice(Math.max(0, at - 1), at + 2).map(item).join('')}</ol>` +
+  const t = textOf(n);
+  $('simContainer').innerHTML = `<p class="todo">이런 차례로 합니다</p><ol class="steps">${t['차례'].map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="todo">${STOP}</p><p class="stopat">${esc(t['멈추기'])} <a href="stop.html#${n['번호']}">다른 기술과 비교하기</a></p>
+    <p class="todo">${catName(letter)} 갈래에서 앞뒤로 나온 기술</p>
+    <ol class="near">${mates.slice(Math.max(0, at - 1), at + 2).filter((m) => m !== n).map(item).join('')}</ol>` +
     (live.length ? `<div class="touch"><p class="todo">이 갈래에서 만져 볼 수 있는 것</p><ul>${live.map((m) => `<li><a href="#${m['번호']}"><i class="hole"></i>${esc(m['기술 노드'])}</a></li>`).join('')}</ul></div>` : '');
 }
 

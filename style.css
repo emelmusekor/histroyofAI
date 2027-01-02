@@ -115,22 +115,33 @@ button, input { font: inherit; color: inherit; }
 .more { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 18px; color: var(--dim); font-size: 15px; }
 .more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); }
 
-/* 실험이 없는 기술: 같은 갈래의 앞뒤 기술 */
+/* 실험이 없는 기술: 하는 차례와 장애물 문제를 크게 놓고, 같은 갈래의 앞뒤 기술을 잇는다 */
+.steps { counter-reset: s; margin: 8px 0 20px; padding-left: 18px; }
+.steps li { counter-increment: s; position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 52px; padding: 6px 0; font-size: 19px; line-height: 1.4; }
+.steps li::before { content: counter(s); z-index: 1; display: grid; place-items: center; height: 32px; background: var(--hole); color: var(--card2); border-radius: 2px; font-size: 16px; font-weight: 700; }
+.steps li + li::after { content: ''; position: absolute; left: 15px; top: -50%; bottom: 50%; width: 2px; background: #a89768; }
+.stopat { margin: 2px 0 20px; padding: 0 18px; font-size: 17px; line-height: 1.65; }
+.stopat a { color: var(--red); white-space: nowrap; }
+.facts dd a { color: var(--gold); white-space: nowrap; }
+
 .near li { border-top: 1px solid var(--crease); }
 .near li:first-child { border-top: 0; }
-.near a, .near .here { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 14px; padding: 12px 8px 12px 18px; text-decoration: none; }
+.near a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 14px; padding: 12px 8px 12px 18px; text-decoration: none; }
 .near a:hover { background: var(--card2); }
 .near .t { color: var(--ink2); font-size: 15px; padding-top: 3px; }
 .near b { font: 700 19px/1.4 var(--serif); }
 .near .d { grid-column: 2; color: var(--ink2); font-size: 15px; line-height: 1.55; }
-.near .here { background: var(--ink); color: var(--card2); }
-.near .here .t, .near .here .d { color: #d8ccaa; }
 .touch { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink); }
 .touch ul { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 4px; padding-left: 10px; }
 .touch li a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 8px; text-decoration: none; font-weight: 600; }
 .touch li a:hover { background: var(--card2); }
 
 /* 갈래 화면 */
+.list.stop li a { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); align-items: baseline; padding: 11px 8px; }
+.list.stop li .d { color: var(--cream); font-size: 16px; line-height: 1.6; }
+.list.stop li b { color: var(--gold); font-size: 16px; }
+.list.stop .era { position: sticky; top: 56px; z-index: 2; padding: 10px 8px; background: var(--night); color: var(--cream); font: 700 20px/1.4 var(--serif); }
+.list.stop .on { background: var(--night2); box-shadow: inset 3px 0 0 var(--gold); }
 .list { max-width: 980px; margin: 0 auto; padding: 24px 24px 64px; }
 .list h1 { font: 700 32px/1.3 var(--serif); }
 .list .lead { color: var(--dim); margin: 6px 0 18px; }
@@ -164,12 +175,17 @@ button, input { font: inherit; color: inherit; }
   .bar a { padding: 0 8px; }
   .bar .where { min-width: 44px; font-size: 14px; }
   .bar .turn a { padding: 0 10px; }
-  .near a, .near .here { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
+  .near a { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
   .near .d { grid-column: 1; }
   .list { padding: 16px 14px 48px; }
   .list h1 { font-size: 26px; }
   .list li a { grid-template-columns: 14px minmax(0, 1fr); }
   .list li .d { grid-column: 2; }
+  .list.stop li a { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .list.stop li .d { grid-column: 1; }
+  .steps { padding-left: 6px; } .steps li { font-size: 17px; }
+  .stopat { padding: 0 6px; font-size: 16px; }
+  .steps + .todo, .stopat + .todo { padding-left: 6px; }
 }
 @media print {
   html, body { background: #fff; color: #000; }
