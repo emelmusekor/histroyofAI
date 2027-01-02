@@ -78,6 +78,19 @@ button, input { font: inherit; color: inherit; }
 .rules span { white-space: nowrap; }
 .rules .yes { color: var(--ink); font-weight: 700; }
 @media (min-width: 900px) { .rules { font-size: 17px; } .rules li { min-height: 37px; } .facts2 { gap: 8px; } .facts2 .sim-btn { min-height: 48px; font-size: 16px; } }
+.gram { font-size: 16px; line-height: 1.5; }
+.gram .made { min-height: 32px; margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+.gram .made i { display: inline-block; width: 46px; height: 20px; border-bottom: 3px solid var(--red, #a8341a); }
+.gram .next { display: grid; gap: 6px; }
+.gram .next .sim-btn { display: grid; grid-template-columns: 5.2em 1fr 2.6em; gap: 8px; align-items: center; padding: 0 10px; text-align: left; font-size: 16px; }
+.gram .next b { height: 12px; background: var(--ink); }
+.gram .next em { font-style: normal; text-align: right; }
+.gram .next p { margin: 0; font-size: 15px; color: var(--ink2); }
+.gram .text { list-style: none; margin: 0; padding: 0; color: var(--ink2); }
+.gram .text b { color: var(--red, #a8341a); }
+.gram .text u { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.gram form { display: flex; gap: 8px; margin-top: 8px; }
+.gram input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--card2); color: var(--ink); font: 400 16px/1.2 var(--sans); }
 .ctl { display: flex; flex-direction: column; gap: 8px; }
 .ctl-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 .sim-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: 600 15px/1.2 var(--sans); cursor: pointer; touch-action: manipulation; }
@@ -139,6 +152,10 @@ button, input { font: inherit; color: inherit; }
   .say { min-height: 86px; }
   .board .two { gap: 0 12px; }
   .board th, .board td { padding: 0 4px; }
+  .gram .two { grid-template-columns: minmax(0, 13fr) minmax(0, 20fr); }
+  .gram .next .sim-btn { grid-template-columns: 1fr auto; gap: 3px 4px; font-size: 15px; }
+  .gram .next b { grid-column: 1 / -1; grid-row: 2; height: 5px; }
+  .gram .text { font-size: 14px; line-height: 1.72; white-space: nowrap; letter-spacing: -.02em; }
 }
 @media (max-width: 620px) {
   .bar { padding: 0 6px; }
